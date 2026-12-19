@@ -1,0 +1,492 @@
+{
+  "scenario_id": "delhi_jacket_v1",
+  "notice": "SIMULATED DATA • Fictional locations and counts. Planning only. No validated medical or emergency use.",
+  "simulated": true,
+  "seed": 20261218,
+  "item": "jacket",
+  "as_of": "2026-12-18T18:00:00+05:30",
+  "forecast_file": "forecast_replay.json",
+  "radius_m": 17000,
+  "zones": [
+    {
+      "zone_id": "Z01",
+      "name": "North Ridge",
+      "vulnerability": 0.2,
+      "last_delivery_at": null
+    },
+    {
+      "zone_id": "Z02",
+      "name": "Yamuna East",
+      "vulnerability": 0.65,
+      "last_delivery_at": null
+    },
+    {
+      "zone_id": "Z03",
+      "name": "Central Gate",
+      "vulnerability": 0.56,
+      "last_delivery_at": null
+    },
+    {
+      "zone_id": "Z04",
+      "name": "West Garden",
+      "vulnerability": 0.25,
+      "last_delivery_at": null
+    },
+    {
+      "zone_id": "Z05",
+      "name": "South Park",
+      "vulnerability": 0.8,
+      "last_delivery_at": null
+    },
+    {
+      "zone_id": "Z06",
+      "name": "Outer North",
+      "vulnerability": 0.2,
+      "last_delivery_at": null
+    },
+    {
+      "zone_id": "Z07",
+      "name": "Lake East",
+      "vulnerability": 0.38,
+      "last_delivery_at": null
+    },
+    {
+      "zone_id": "Z08",
+      "name": "Southwest Field",
+      "vulnerability": 0.26,
+      "last_delivery_at": null
+    },
+    {
+      "zone_id": "Z09",
+      "name": "Market Road",
+      "vulnerability": 0.81,
+      "last_delivery_at": null
+    },
+    {
+      "zone_id": "Z10",
+      "name": "South River",
+      "vulnerability": 0.39,
+      "last_delivery_at": null
+    }
+  ],
+  "collection_points": [
+    {
+      "origin_id": "O1",
+      "name": "Ridge collection point",
+      "lat": 28.682,
+      "lon": 77.183,
+      "item": "jacket",
+      "available": 65
+    },
+    {
+      "origin_id": "O2",
+      "name": "River collection point",
+      "lat": 28.597,
+      "lon": 77.264,
+      "item": "jacket",
+      "available": 55
+    },
+    {
+      "origin_id": "O3",
+      "name": "Garden collection point",
+      "lat": 28.612,
+      "lon": 77.098,
+      "item": "jacket",
+      "available": 60
+    }
+  ],
+  "shelters": [
+    {
+      "shelter_id": "S01",
+      "zone_id": "Z01",
+      "name": "North Ridge Shelter",
+      "lat": 28.685,
+      "lon": 77.218
+    },
+    {
+      "shelter_id": "S02",
+      "zone_id": "Z02",
+      "name": "Yamuna East Shelter",
+      "lat": 28.649,
+      "lon": 77.301
+    },
+    {
+      "shelter_id": "S03",
+      "zone_id": "Z03",
+      "name": "Central Gate Shelter",
+      "lat": 28.636,
+      "lon": 77.218
+    },
+    {
+      "shelter_id": "S04",
+      "zone_id": "Z04",
+      "name": "West Garden Shelter",
+      "lat": 28.648,
+      "lon": 77.112
+    },
+    {
+      "shelter_id": "S05",
+      "zone_id": "Z05",
+      "name": "South Park Shelter",
+      "lat": 28.536,
+      "lon": 77.216
+    },
+    {
+      "shelter_id": "S06",
+      "zone_id": "Z06",
+      "name": "Outer North Shelter",
+      "lat": 28.73,
+      "lon": 77.119
+    },
+    {
+      "shelter_id": "S07",
+      "zone_id": "Z07",
+      "name": "Lake East Shelter",
+      "lat": 28.602,
+      "lon": 77.293
+    },
+    {
+      "shelter_id": "S08",
+      "zone_id": "Z08",
+      "name": "Southwest Field Shelter",
+      "lat": 28.584,
+      "lon": 77.055
+    },
+    {
+      "shelter_id": "S09",
+      "zone_id": "Z09",
+      "name": "Market Road Shelter",
+      "lat": 28.618,
+      "lon": 77.154
+    },
+    {
+      "shelter_id": "S10",
+      "zone_id": "Z10",
+      "name": "South River Shelter",
+      "lat": 28.541,
+      "lon": 77.286
+    }
+  ],
+  "volunteers": [
+    {
+      "volunteer_id": "V01",
+      "origin_id": "O1",
+      "capacity": 50,
+      "occupied": 0
+    },
+    {
+      "volunteer_id": "V02",
+      "origin_id": "O2",
+      "capacity": 30,
+      "occupied": 0
+    },
+    {
+      "volunteer_id": "V03",
+      "origin_id": "O3",
+      "capacity": 30,
+      "occupied": 0
+    },
+    {
+      "volunteer_id": "V04",
+      "origin_id": "O1",
+      "capacity": 50,
+      "occupied": 0
+    },
+    {
+      "volunteer_id": "V05",
+      "origin_id": "O2",
+      "capacity": 45,
+      "occupied": 0
+    },
+    {
+      "volunteer_id": "V06",
+      "origin_id": "O3",
+      "capacity": 30,
+      "occupied": 0
+    },
+    {
+      "volunteer_id": "V07",
+      "origin_id": "O1",
+      "capacity": 50,
+      "occupied": 0
+    },
+    {
+      "volunteer_id": "V08",
+      "origin_id": "O2",
+      "capacity": 30,
+      "occupied": 0
+    },
+    {
+      "volunteer_id": "V09",
+      "origin_id": "O3",
+      "capacity": 50,
+      "occupied": 0
+    },
+    {
+      "volunteer_id": "V10",
+      "origin_id": "O1",
+      "capacity": 30,
+      "occupied": 0
+    },
+    {
+      "volunteer_id": "V11",
+      "origin_id": "O2",
+      "capacity": 45,
+      "occupied": 0
+    },
+    {
+      "volunteer_id": "V12",
+      "origin_id": "O3",
+      "capacity": 50,
+      "occupied": 0
+    },
+    {
+      "volunteer_id": "V13",
+      "origin_id": "O1",
+      "capacity": 45,
+      "occupied": 0
+    },
+    {
+      "volunteer_id": "V14",
+      "origin_id": "O2",
+      "capacity": 40,
+      "occupied": 0
+    },
+    {
+      "volunteer_id": "V15",
+      "origin_id": "O3",
+      "capacity": 50,
+      "occupied": 0
+    }
+  ],
+  "requests": [
+    {
+      "demand_id": "J01",
+      "item": "jacket",
+      "zone_id": "Z01",
+      "shelter_id": "S01",
+      "requested": 36,
+      "delivered": 0,
+      "committed": 0,
+      "reported_at": "2026-12-16T23:00:00+05:30"
+    },
+    {
+      "demand_id": "J02",
+      "item": "jacket",
+      "zone_id": "Z02",
+      "shelter_id": "S02",
+      "requested": 20,
+      "delivered": 0,
+      "committed": 0,
+      "reported_at": "2026-12-17T20:00:00+05:30"
+    },
+    {
+      "demand_id": "J03",
+      "item": "jacket",
+      "zone_id": "Z03",
+      "shelter_id": "S03",
+      "requested": 30,
+      "delivered": 0,
+      "committed": 0,
+      "reported_at": "2026-12-18T15:00:00+05:30"
+    },
+    {
+      "demand_id": "J04",
+      "item": "jacket",
+      "zone_id": "Z04",
+      "shelter_id": "S04",
+      "requested": 12,
+      "delivered": 0,
+      "committed": 0,
+      "reported_at": "2026-12-17T15:00:00+05:30"
+    },
+    {
+      "demand_id": "J05",
+      "item": "jacket",
+      "zone_id": "Z05",
+      "shelter_id": "S05",
+      "requested": 16,
+      "delivered": 0,
+      "committed": 0,
+      "reported_at": "2026-12-18T11:00:00+05:30"
+    },
+    {
+      "demand_id": "J06",
+      "item": "jacket",
+      "zone_id": "Z06",
+      "shelter_id": "S06",
+      "requested": 10,
+      "delivered": 0,
+      "committed": 0,
+      "reported_at": "2026-12-17T06:00:00+05:30"
+    },
+    {
+      "demand_id": "J07",
+      "item": "jacket",
+      "zone_id": "Z07",
+      "shelter_id": "S07",
+      "requested": 42,
+      "delivered": 0,
+      "committed": 0,
+      "reported_at": "2026-12-17T01:00:00+05:30"
+    },
+    {
+      "demand_id": "J08",
+      "item": "jacket",
+      "zone_id": "Z08",
+      "shelter_id": "S08",
+      "requested": 24,
+      "delivered": 0,
+      "committed": 0,
+      "reported_at": "2026-12-16T18:00:00+05:30"
+    },
+    {
+      "demand_id": "J09",
+      "item": "jacket",
+      "zone_id": "Z09",
+      "shelter_id": "S09",
+      "requested": 18,
+      "delivered": 0,
+      "committed": 0,
+      "reported_at": "2026-12-18T16:00:00+05:30"
+    },
+    {
+      "demand_id": "J10",
+      "item": "jacket",
+      "zone_id": "Z10",
+      "shelter_id": "S10",
+      "requested": 22,
+      "delivered": 0,
+      "committed": 0,
+      "reported_at": "2026-12-16T20:00:00+05:30"
+    }
+  ],
+  "reachability": {
+    "O1": {
+      "S01": {
+        "straight_line_m": 3430,
+        "reachable": true
+      },
+      "S02": {
+        "straight_line_m": 12083,
+        "reachable": true
+      },
+      "S03": {
+        "straight_line_m": 6150,
+        "reachable": true
+      },
+      "S04": {
+        "straight_line_m": 7892,
+        "reachable": true
+      },
+      "S05": {
+        "straight_line_m": 16551,
+        "reachable": true
+      },
+      "S06": {
+        "straight_line_m": 8213,
+        "reachable": true
+      },
+      "S07": {
+        "straight_line_m": 13942,
+        "reachable": true
+      },
+      "S08": {
+        "straight_line_m": 16577,
+        "reachable": true
+      },
+      "S09": {
+        "straight_line_m": 7658,
+        "reachable": true
+      },
+      "S10": {
+        "straight_line_m": 18625,
+        "reachable": false
+      }
+    },
+    "O2": {
+      "S01": {
+        "straight_line_m": 10766,
+        "reachable": true
+      },
+      "S02": {
+        "straight_line_m": 6817,
+        "reachable": true
+      },
+      "S03": {
+        "straight_line_m": 6242,
+        "reachable": true
+      },
+      "S04": {
+        "straight_line_m": 15883,
+        "reachable": true
+      },
+      "S05": {
+        "straight_line_m": 8245,
+        "reachable": true
+      },
+      "S06": {
+        "straight_line_m": 20466,
+        "reachable": false
+      },
+      "S07": {
+        "straight_line_m": 2885,
+        "reachable": true
+      },
+      "S08": {
+        "straight_line_m": 20457,
+        "reachable": false
+      },
+      "S09": {
+        "straight_line_m": 10989,
+        "reachable": true
+      },
+      "S10": {
+        "straight_line_m": 6587,
+        "reachable": true
+      }
+    },
+    "O3": {
+      "S01": {
+        "straight_line_m": 14248,
+        "reachable": true
+      },
+      "S02": {
+        "straight_line_m": 20235,
+        "reachable": false
+      },
+      "S03": {
+        "straight_line_m": 12013,
+        "reachable": true
+      },
+      "S04": {
+        "straight_line_m": 4230,
+        "reachable": true
+      },
+      "S05": {
+        "straight_line_m": 14290,
+        "reachable": true
+      },
+      "S06": {
+        "straight_line_m": 13280,
+        "reachable": true
+      },
+      "S07": {
+        "straight_line_m": 19069,
+        "reachable": false
+      },
+      "S08": {
+        "straight_line_m": 5227,
+        "reachable": true
+      },
+      "S09": {
+        "straight_line_m": 5507,
+        "reachable": true
+      },
+      "S10": {
+        "straight_line_m": 19984,
+        "reachable": false
+      }
+    }
+  }
+}

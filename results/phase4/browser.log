@@ -1,0 +1,176 @@
+
+added 1 package in 275ms
+npm warn allow-scripts 1 package has install scripts not yet covered by allowScripts:
+npm warn allow-scripts   fsevents@2.3.3 (install: (install scripts present))
+npm warn allow-scripts
+npm warn allow-scripts Run `npm approve-scripts --allow-scripts-pending` to review, or `npm approve-scripts <pkg>` to allow.
+
+> wintershield@0.4.0 generate
+> node scripts/generate.mjs
+
+Generated 25 operations
+
+> wintershield@0.4.0 check
+> tsc --noEmit
+
+Checking MOCK
+
+> wintershield@0.4.0 build
+> next build
+
+   ▲ Next.js 15.5.29
+   - Experiments (use with caution):
+     · cpus: 2
+
+   Creating an optimized production build ...
+ ✓ Compiled successfully in 1782ms
+   Linting and checking validity of types ...
+   Collecting page data ...
+   Generating static pages (0/4) ...
+   Generating static pages (1/4) 
+   Generating static pages (2/4) 
+   Generating static pages (3/4) 
+ ✓ Generating static pages (4/4)
+   Finalizing page optimization ...
+   Collecting build traces ...
+   Exporting (0/2) ...
+ ✓ Exporting (2/2)
+
+Route (app)                                 Size  First Load JS
+┌ ○ /                                     220 kB         323 kB
+└ ○ /_not-found                             1 kB         104 kB
++ First Load JS shared by all             103 kB
+  ├ chunks/255-1ba503818d0e9d42.js       46.4 kB
+  ├ chunks/4bd1b696-409494caf8c83275.js  54.2 kB
+  └ other shared chunks (total)          2.01 kB
+
+
+○  (Static)  prerendered as static content
+
+
+> wintershield@0.4.0 test
+> playwright test
+
+
+Running 16 tests using 1 worker
+
+  ✓   1 tests/dispatch.spec.ts:32:1 › mode badge, item isolation, coordinator approval and reconciliation (1.5s)
+  ✓   2 tests/dispatch.spec.ts:45:1 › 360 px volunteer claim, release, pickup, handoff without overflow (1.2s)
+  ✓   3 tests/dispatch.spec.ts:70:1 › race two claims and review reduction (1.4s)
+  -   4 tests/dispatch.spec.ts:94:1 › stale approval shows latest state and recovery
+  ✓   5 tests/dispatch.spec.ts:115:1 › blocked tiles keep list and keyboard drawer usable (884ms)
+  ✓   6 tests/dispatch.spec.ts:128:1 › hold reason, blank note rejection and reduced motion (903ms)
+  ✓   7 tests/dispatch.spec.ts:161:1 › counter and stock pipeline walkthrough · both branches (866ms)
+Dashboard dark []
+Dashboard light []
+  ✓   8 tests/dispatch.spec.ts:194:3 › axe · Dashboard (1.8s)
+Map dark []
+Map light []
+  ✓   9 tests/dispatch.spec.ts:194:3 › axe · Map (1.7s)
+Optimizer dark []
+Optimizer light []
+  ✓  10 tests/dispatch.spec.ts:194:3 › axe · Optimizer (1.9s)
+Replanning dark []
+Replanning light []
+  ✓  11 tests/dispatch.spec.ts:194:3 › axe · Replanning (1.7s)
+Held zones dark []
+Held zones light []
+  ✓  12 tests/dispatch.spec.ts:194:3 › axe · Held zones (1.6s)
+Demo dark []
+Demo light []
+  ✓  13 tests/dispatch.spec.ts:194:3 › axe · Demo (1.4s)
+Volunteer dark []
+Volunteer light []
+  ✓  14 tests/dispatch.spec.ts:194:3 › axe · Volunteer (1.7s)
+  ✓  15 tests/dispatch.spec.ts:241:1 › map pins, dashed proposals and drawer with deterministic tiles (881ms)
+Dashboard renderer main-thread busy % 3.28 RAF fps 59.7
+  ✓  16 tests/dispatch.spec.ts:250:1 › motion enabled · dashboard main-thread sample (3.9s)
+
+  1 skipped
+  15 passed (24.0s)
+
+> wintershield@0.4.0 audit:ui
+> node scripts/audit.mjs
+
+Lighthouse dashboard accessibility 100 MET
+scripts/verify_ui.sh: line 26: 17072 Terminated: 15          ( cd .. && exec python -m scripts.web_demo ) > "server-$mode.log" 2>&1
+Checking LIVE
+
+> wintershield@0.4.0 build
+> next build
+
+   ▲ Next.js 15.5.29
+   - Experiments (use with caution):
+     · cpus: 2
+
+   Creating an optimized production build ...
+ ✓ Compiled successfully in 1298ms
+   Linting and checking validity of types ...
+   Collecting page data ...
+   Generating static pages (0/4) ...
+   Generating static pages (1/4) 
+   Generating static pages (2/4) 
+   Generating static pages (3/4) 
+ ✓ Generating static pages (4/4)
+   Finalizing page optimization ...
+   Collecting build traces ...
+   Exporting (0/2) ...
+ ✓ Exporting (2/2)
+
+Route (app)                                 Size  First Load JS
+┌ ○ /                                     216 kB         319 kB
+└ ○ /_not-found                             1 kB         104 kB
++ First Load JS shared by all             103 kB
+  ├ chunks/255-1ba503818d0e9d42.js       46.4 kB
+  ├ chunks/4bd1b696-409494caf8c83275.js  54.2 kB
+  └ other shared chunks (total)          2.01 kB
+
+
+○  (Static)  prerendered as static content
+
+
+> wintershield@0.4.0 test
+> playwright test
+
+
+Running 16 tests using 1 worker
+
+  ✓   1 tests/dispatch.spec.ts:32:1 › mode badge, item isolation, coordinator approval and reconciliation (2.4s)
+  ✓   2 tests/dispatch.spec.ts:45:1 › 360 px volunteer claim, release, pickup, handoff without overflow (1.4s)
+  ✓   3 tests/dispatch.spec.ts:70:1 › race two claims and review reduction (1.6s)
+  ✓   4 tests/dispatch.spec.ts:94:1 › stale approval shows latest state and recovery (2.0s)
+  ✓   5 tests/dispatch.spec.ts:115:1 › blocked tiles keep list and keyboard drawer usable (1.0s)
+  ✓   6 tests/dispatch.spec.ts:128:1 › hold reason, blank note rejection and reduced motion (1.3s)
+  ✓   7 tests/dispatch.spec.ts:161:1 › counter and stock pipeline walkthrough · both branches (953ms)
+Dashboard dark []
+Dashboard light []
+  ✓   8 tests/dispatch.spec.ts:194:3 › axe · Dashboard (1.9s)
+Map dark []
+Map light []
+  ✓   9 tests/dispatch.spec.ts:194:3 › axe · Map (1.8s)
+Optimizer dark []
+Optimizer light []
+  ✓  10 tests/dispatch.spec.ts:194:3 › axe · Optimizer (2.0s)
+Replanning dark []
+Replanning light []
+  ✓  11 tests/dispatch.spec.ts:194:3 › axe · Replanning (1.8s)
+Held zones dark []
+Held zones light []
+  ✓  12 tests/dispatch.spec.ts:194:3 › axe · Held zones (1.7s)
+Demo dark []
+Demo light []
+  ✓  13 tests/dispatch.spec.ts:194:3 › axe · Demo (1.4s)
+Volunteer dark []
+Volunteer light []
+  ✓  14 tests/dispatch.spec.ts:194:3 › axe · Volunteer (1.9s)
+  ✓  15 tests/dispatch.spec.ts:241:1 › map pins, dashed proposals and drawer with deterministic tiles (955ms)
+Dashboard renderer main-thread busy % 2.71 RAF fps 59.8
+  ✓  16 tests/dispatch.spec.ts:250:1 › motion enabled · dashboard main-thread sample (3.9s)
+
+  16 passed (28.5s)
+
+> wintershield@0.4.0 audit:ui
+> node scripts/audit.mjs
+
+Lighthouse dashboard accessibility 100 MET
+scripts/verify_ui.sh: line 26: 17588 Terminated: 15          ( cd .. && exec python -m scripts.web_demo ) > "server-$mode.log" 2>&1

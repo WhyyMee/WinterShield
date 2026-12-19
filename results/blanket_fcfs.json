@@ -1,0 +1,337 @@
+{
+  "as_of": "2026-12-18T18:00:00+05:30",
+  "method": "FCFS",
+  "metrics": {
+    "committed": 0,
+    "confirmed": 0,
+    "distance_m": 97764,
+    "held_demand_ids": [],
+    "high_priority_coverage": 0.7708333333333334,
+    "high_priority_planned": 185,
+    "high_priority_requested": 240,
+    "item": "blanket",
+    "planned": 500,
+    "requested": 700,
+    "snapshot_id": "9adb1fbcc4505a8163ad3dc24def6d7371f9690c5eb86ae9613bba50c66e47eb",
+    "trip_count": 15,
+    "unmet_units": 200,
+    "unreachable_demand_ids": []
+  },
+  "needs": [
+    {
+      "committed": 0,
+      "constraints": [],
+      "delivered": 0,
+      "demand_id": "B05",
+      "item": "blanket",
+      "proposed": 50,
+      "remaining": 0,
+      "reported_at": "2026-12-16T18:00:00+05:30",
+      "requested": 50,
+      "shelter_id": "S05",
+      "zone_id": "Z05"
+    },
+    {
+      "committed": 0,
+      "constraints": [],
+      "delivered": 0,
+      "demand_id": "B03",
+      "item": "blanket",
+      "proposed": 75,
+      "remaining": 0,
+      "reported_at": "2026-12-16T20:00:00+05:30",
+      "requested": 75,
+      "shelter_id": "S03",
+      "zone_id": "Z03"
+    },
+    {
+      "committed": 0,
+      "constraints": [],
+      "delivered": 0,
+      "demand_id": "B06",
+      "item": "blanket",
+      "proposed": 70,
+      "remaining": 0,
+      "reported_at": "2026-12-16T21:00:00+05:30",
+      "requested": 70,
+      "shelter_id": "S06",
+      "zone_id": "Z06"
+    },
+    {
+      "committed": 0,
+      "constraints": [],
+      "delivered": 0,
+      "demand_id": "B01",
+      "item": "blanket",
+      "proposed": 105,
+      "remaining": 0,
+      "reported_at": "2026-12-17T00:00:00+05:30",
+      "requested": 105,
+      "shelter_id": "S01",
+      "zone_id": "Z01"
+    },
+    {
+      "committed": 0,
+      "constraints": [
+        "stock"
+      ],
+      "delivered": 0,
+      "demand_id": "B07",
+      "item": "blanket",
+      "proposed": 40,
+      "remaining": 45,
+      "reported_at": "2026-12-17T01:00:00+05:30",
+      "requested": 85,
+      "shelter_id": "S07",
+      "zone_id": "Z07"
+    },
+    {
+      "committed": 0,
+      "constraints": [],
+      "delivered": 0,
+      "demand_id": "B09",
+      "item": "blanket",
+      "proposed": 60,
+      "remaining": 0,
+      "reported_at": "2026-12-17T15:00:00+05:30",
+      "requested": 60,
+      "shelter_id": "S09",
+      "zone_id": "Z09"
+    },
+    {
+      "committed": 0,
+      "constraints": [
+        "stock"
+      ],
+      "delivered": 0,
+      "demand_id": "B02",
+      "item": "blanket",
+      "proposed": 0,
+      "remaining": 55,
+      "reported_at": "2026-12-17T16:00:00+05:30",
+      "requested": 55,
+      "shelter_id": "S02",
+      "zone_id": "Z02"
+    },
+    {
+      "committed": 0,
+      "constraints": [
+        "stock"
+      ],
+      "delivered": 0,
+      "demand_id": "B10",
+      "item": "blanket",
+      "proposed": 0,
+      "remaining": 95,
+      "reported_at": "2026-12-17T18:00:00+05:30",
+      "requested": 95,
+      "shelter_id": "S10",
+      "zone_id": "Z10"
+    },
+    {
+      "committed": 0,
+      "constraints": [],
+      "delivered": 0,
+      "demand_id": "B04",
+      "item": "blanket",
+      "proposed": 65,
+      "remaining": 0,
+      "reported_at": "2026-12-18T07:00:00+05:30",
+      "requested": 65,
+      "shelter_id": "S04",
+      "zone_id": "Z04"
+    },
+    {
+      "committed": 0,
+      "constraints": [
+        "stock"
+      ],
+      "delivered": 0,
+      "demand_id": "B08",
+      "item": "blanket",
+      "proposed": 35,
+      "remaining": 5,
+      "reported_at": "2026-12-18T17:00:00+05:30",
+      "requested": 40,
+      "shelter_id": "S08",
+      "zone_id": "Z08"
+    }
+  ],
+  "remaining_capacity": {
+    "V01": 0,
+    "V02": 25,
+    "V03": 5,
+    "V04": 0,
+    "V05": 0,
+    "V06": 30,
+    "V07": 20,
+    "V08": 0,
+    "V09": 0,
+    "V10": 5,
+    "V11": 0,
+    "V12": 0,
+    "V13": 25,
+    "V14": 0,
+    "V15": 15
+  },
+  "remaining_stock": {
+    "O1": 0,
+    "O2": 0,
+    "O3": 0
+  },
+  "simulated": true,
+  "snapshot_id": "9adb1fbcc4505a8163ad3dc24def6d7371f9690c5eb86ae9613bba50c66e47eb",
+  "source": "SIMULATED REPLAY",
+  "trips": [
+    {
+      "demand_id": "B05",
+      "distance_m": 8245,
+      "item": "blanket",
+      "origin_id": "O2",
+      "quantity": 45,
+      "reason": "FCFS by report time, nearest feasible origin",
+      "shelter_id": "S05",
+      "volunteer_id": "V05"
+    },
+    {
+      "demand_id": "B05",
+      "distance_m": 8245,
+      "item": "blanket",
+      "origin_id": "O2",
+      "quantity": 5,
+      "reason": "FCFS by report time, nearest feasible origin",
+      "shelter_id": "S05",
+      "volunteer_id": "V02"
+    },
+    {
+      "demand_id": "B03",
+      "distance_m": 6150,
+      "item": "blanket",
+      "origin_id": "O1",
+      "quantity": 50,
+      "reason": "FCFS by report time, nearest feasible origin",
+      "shelter_id": "S03",
+      "volunteer_id": "V01"
+    },
+    {
+      "demand_id": "B03",
+      "distance_m": 6150,
+      "item": "blanket",
+      "origin_id": "O1",
+      "quantity": 25,
+      "reason": "FCFS by report time, nearest feasible origin",
+      "shelter_id": "S03",
+      "volunteer_id": "V10"
+    },
+    {
+      "demand_id": "B06",
+      "distance_m": 8213,
+      "item": "blanket",
+      "origin_id": "O1",
+      "quantity": 50,
+      "reason": "FCFS by report time, nearest feasible origin",
+      "shelter_id": "S06",
+      "volunteer_id": "V04"
+    },
+    {
+      "demand_id": "B06",
+      "distance_m": 8213,
+      "item": "blanket",
+      "origin_id": "O1",
+      "quantity": 20,
+      "reason": "FCFS by report time, nearest feasible origin",
+      "shelter_id": "S06",
+      "volunteer_id": "V13"
+    },
+    {
+      "demand_id": "B01",
+      "distance_m": 3430,
+      "item": "blanket",
+      "origin_id": "O1",
+      "quantity": 30,
+      "reason": "FCFS by report time, nearest feasible origin",
+      "shelter_id": "S01",
+      "volunteer_id": "V07"
+    },
+    {
+      "demand_id": "B01",
+      "distance_m": 10766,
+      "item": "blanket",
+      "origin_id": "O2",
+      "quantity": 45,
+      "reason": "FCFS by report time, nearest feasible origin",
+      "shelter_id": "S01",
+      "volunteer_id": "V11"
+    },
+    {
+      "demand_id": "B01",
+      "distance_m": 10766,
+      "item": "blanket",
+      "origin_id": "O2",
+      "quantity": 30,
+      "reason": "FCFS by report time, nearest feasible origin",
+      "shelter_id": "S01",
+      "volunteer_id": "V08"
+    },
+    {
+      "demand_id": "B07",
+      "distance_m": 2885,
+      "item": "blanket",
+      "origin_id": "O2",
+      "quantity": 40,
+      "reason": "FCFS by report time, nearest feasible origin",
+      "shelter_id": "S07",
+      "volunteer_id": "V14"
+    },
+    {
+      "demand_id": "B09",
+      "distance_m": 5507,
+      "item": "blanket",
+      "origin_id": "O3",
+      "quantity": 50,
+      "reason": "FCFS by report time, nearest feasible origin",
+      "shelter_id": "S09",
+      "volunteer_id": "V09"
+    },
+    {
+      "demand_id": "B09",
+      "distance_m": 5507,
+      "item": "blanket",
+      "origin_id": "O3",
+      "quantity": 10,
+      "reason": "FCFS by report time, nearest feasible origin",
+      "shelter_id": "S09",
+      "volunteer_id": "V03"
+    },
+    {
+      "demand_id": "B04",
+      "distance_m": 4230,
+      "item": "blanket",
+      "origin_id": "O3",
+      "quantity": 50,
+      "reason": "FCFS by report time, nearest feasible origin",
+      "shelter_id": "S04",
+      "volunteer_id": "V12"
+    },
+    {
+      "demand_id": "B04",
+      "distance_m": 4230,
+      "item": "blanket",
+      "origin_id": "O3",
+      "quantity": 15,
+      "reason": "FCFS by report time, nearest feasible origin",
+      "shelter_id": "S04",
+      "volunteer_id": "V03"
+    },
+    {
+      "demand_id": "B08",
+      "distance_m": 5227,
+      "item": "blanket",
+      "origin_id": "O3",
+      "quantity": 35,
+      "reason": "FCFS by report time, nearest feasible origin",
+      "shelter_id": "S08",
+      "volunteer_id": "V15"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+out/
+mock-out/
+node_modules/
+.next/
+*.tsbuildinfo
+test-results/
+captures/
+playwright-report/
+server-*.log
+lighthouse-*.json
+.env*

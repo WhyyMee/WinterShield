@@ -1,0 +1,214 @@
+{
+  "blanket": {
+    "frames": [
+      [
+        500,
+        0,
+        0,
+        0
+      ],
+      [
+        440,
+        60,
+        0,
+        0
+      ],
+      [
+        440,
+        50,
+        10,
+        0
+      ],
+      [
+        440,
+        50,
+        0,
+        10
+      ],
+      [
+        440,
+        20,
+        30,
+        10
+      ]
+    ],
+    "stage_ms": [
+      32.256,
+      1.453,
+      1.636,
+      1.413
+    ],
+    "snapshot_id": "9adb1fbcc4505a8163ad3dc24def6d7371f9690c5eb86ae9613bba50c66e47eb",
+    "entries": [
+      {
+        "sequence": 16,
+        "actor": "dispatcher",
+        "action": "draft",
+        "quantity": 60,
+        "new_version": 1
+      },
+      {
+        "sequence": 17,
+        "actor": "dispatcher",
+        "action": "plans/approve",
+        "quantity": 60,
+        "new_version": 2
+      },
+      {
+        "sequence": 18,
+        "actor": "V02",
+        "action": "tasks/claim",
+        "quantity": 10,
+        "new_version": 2
+      },
+      {
+        "sequence": 19,
+        "actor": "V03",
+        "action": "tasks/claim",
+        "quantity": 10,
+        "new_version": 2
+      },
+      {
+        "sequence": 20,
+        "actor": "V01",
+        "action": "tasks/claim",
+        "quantity": 30,
+        "new_version": 2
+      },
+      {
+        "sequence": 21,
+        "actor": "V02",
+        "action": "tasks/pickup",
+        "quantity": 10,
+        "new_version": 3
+      },
+      {
+        "sequence": 22,
+        "actor": "V02",
+        "action": "tasks/handoff",
+        "quantity": 10,
+        "new_version": 4
+      },
+      {
+        "sequence": 23,
+        "actor": "V01",
+        "action": "tasks/pickup",
+        "quantity": 30,
+        "new_version": 3
+      },
+      {
+        "sequence": 24,
+        "actor": "dispatcher",
+        "action": "requests/revise",
+        "quantity": 20,
+        "new_version": 3
+      }
+    ]
+  },
+  "jacket": {
+    "frames": [
+      [
+        180,
+        0,
+        0,
+        0
+      ],
+      [
+        132,
+        48,
+        0,
+        0
+      ],
+      [
+        132,
+        38,
+        10,
+        0
+      ],
+      [
+        132,
+        38,
+        0,
+        10
+      ],
+      [
+        132,
+        20,
+        18,
+        10
+      ]
+    ],
+    "stage_ms": [
+      5.917,
+      1.258,
+      1.134,
+      1.231
+    ],
+    "snapshot_id": "df34954839a6c3ff73a6e8f96c4f2670a13eb583f0cf597269070f8ae3b3fc0f",
+    "entries": [
+      {
+        "sequence": 16,
+        "actor": "dispatcher",
+        "action": "draft",
+        "quantity": 48,
+        "new_version": 1
+      },
+      {
+        "sequence": 17,
+        "actor": "dispatcher",
+        "action": "plans/approve",
+        "quantity": 48,
+        "new_version": 2
+      },
+      {
+        "sequence": 18,
+        "actor": "V02",
+        "action": "tasks/claim",
+        "quantity": 10,
+        "new_version": 2
+      },
+      {
+        "sequence": 19,
+        "actor": "V03",
+        "action": "tasks/claim",
+        "quantity": 10,
+        "new_version": 2
+      },
+      {
+        "sequence": 20,
+        "actor": "V01",
+        "action": "tasks/claim",
+        "quantity": 18,
+        "new_version": 2
+      },
+      {
+        "sequence": 21,
+        "actor": "V02",
+        "action": "tasks/pickup",
+        "quantity": 10,
+        "new_version": 3
+      },
+      {
+        "sequence": 22,
+        "actor": "V02",
+        "action": "tasks/handoff",
+        "quantity": 10,
+        "new_version": 4
+      },
+      {
+        "sequence": 23,
+        "actor": "V01",
+        "action": "tasks/pickup",
+        "quantity": 18,
+        "new_version": 3
+      },
+      {
+        "sequence": 24,
+        "actor": "dispatcher",
+        "action": "requests/revise",
+        "quantity": 8,
+        "new_version": 3
+      }
+    ]
+  }
+}

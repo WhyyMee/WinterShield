@@ -1,0 +1,17 @@
+
+> wintershield@0.4.0 test:components
+> node --test tests/components.cjs
+
+You have Reduced Motion enabled on your device. Animations may not appear as expected.. For more information and steps for solving, visit https://motion.dev/troubleshooting/reduced-motion-disabled
+✔ counter reflects whole units, zero and decimals with reduced motion (6.916875ms)
+✔ pipeline conserves 50 units on every handoff and return (14.111084ms)
+✔ walkthrough keeps ten in transit until origin receipt (12.910917ms)
+✔ frozen adapter handles an isolated race, pickup and demand reduction (94.049708ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 789.810666

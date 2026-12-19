@@ -1,0 +1,11 @@
+*
+!backend/
+!backend/**
+!infra/
+!infra/smoke.py
+!config/
+!config/**
+!data/
+!data/**
+!requirements.txt
+**/__pycache__

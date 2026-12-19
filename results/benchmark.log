@@ -1,0 +1,8 @@
+Python 3.12.14 | OR-Tools 9.15.6755 | CPUs 10 | idle: no | workers 1 | seed 20261218
+item case n median_s p95_s slowest_s target_s result optimal
+blanket planning 20 0.016165 0.016334 0.018248 <3 MET 20/20
+blanket reduction 20 0.015599 0.015814 0.015905 <5 MET 20/20
+blanket cancellation 20 0.017392 0.017742 0.017799 <5 MET 20/20
+jacket planning 20 0.011647 0.011904 0.012024 <3 MET 20/20
+jacket reduction 20 0.016132 0.016488 0.024299 <5 MET 20/20
+jacket cancellation 20 0.010164 0.010409 0.010497 <5 MET 20/20
