@@ -1,0 +1,101 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> wintershield@0.4.0 build
+> next build
+
+   ▲ Next.js 15.5.29
+   - Experiments (use with caution):
+     · cpus: 2
+
+   Creating an optimized production build ...
+ ✓ Compiled successfully in 27.2s
+   Linting and checking validity of types ...
+   Collecting page data ...
+   Generating static pages (0/7) ...
+   Generating static pages (1/7) 
+   Generating static pages (3/7) 
+   Generating static pages (5/7) 
+ ✓ Generating static pages (7/7)
+   Finalizing page optimization ...
+   Collecting build traces ...
+   Exporting (0/2) ...
+ ✓ Exporting (2/2)
+
+Route (app)                                 Size  First Load JS
+┌ ○ /                                     145 kB         336 kB
+├ ○ /_not-found                            996 B         104 kB
+├ ○ /design                              14.2 kB         170 kB
+├ ○ /request                             3.75 kB         194 kB
+└ ○ /welcome                             1.88 kB         192 kB
++ First Load JS shared by all             103 kB
+  ├ chunks/282f27ea-24decbb68fbfd0ed.js  54.2 kB
+  ├ chunks/582-ab512fd1bc913c09.js       47.2 kB
+  └ other shared chunks (total)          2.04 kB
+
+
+○  (Static)  prerendered as static content
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> wintershield@0.4.0 build
+> next build
+
+   ▲ Next.js 15.5.29
+   - Experiments (use with caution):
+     · cpus: 2
+
+   Creating an optimized production build ...
+ ✓ Compiled successfully in 10.4s
+   Linting and checking validity of types ...
+   Collecting page data ...
+   Generating static pages (0/7) ...
+   Generating static pages (1/7) 
+   Generating static pages (3/7) 
+   Generating static pages (5/7) 
+ ✓ Generating static pages (7/7)
+   Finalizing page optimization ...
+   Collecting build traces ...
+   Exporting (0/2) ...
+ ✓ Exporting (2/2)
+
+Route (app)                                 Size  First Load JS
+┌ ○ /                                     145 kB         336 kB
+├ ○ /_not-found                            996 B         104 kB
+├ ○ /design                              14.2 kB         170 kB
+├ ○ /request                             3.75 kB         194 kB
+└ ○ /welcome                             1.88 kB         192 kB
++ First Load JS shared by all             103 kB
+  ├ chunks/282f27ea-24decbb68fbfd0ed.js  54.2 kB
+  ├ chunks/582-ab512fd1bc913c09.js       47.2 kB
+  └ other shared chunks (total)          2.04 kB
+
+
+○  (Static)  prerendered as static content
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> wintershield@0.4.0 check
+> tsc --noEmit
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> wintershield@0.4.0 test:components
+> node --test tests/components.cjs
+
+You have Reduced Motion enabled on your device. Animations may not appear as expected.. For more information and steps for solving, visit https://motion.dev/troubleshooting/reduced-motion-disabled
+✔ counter reflects whole units, zero and decimals with reduced motion (30.612971ms)
+✔ pipeline conserves 50 units on every handoff and return (52.022889ms)
+✔ walkthrough keeps ten in transit until origin receipt (47.489871ms)
+✔ frozen adapter handles an isolated race, pickup and demand reduction (267.266495ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2502.165405
+Build archive validated, 83 files, 2389608 bytes
+Release digests OK
+SUCCESS
+{"phase":"ledger","writes_enabled":true}

@@ -1,0 +1,7 @@
+[
+  {"username":"coordinator","area":"North","shelters":["S01","S06"],"volunteers":["V01","V04"]},
+  {"username":"coordinator-east","area":"East","shelters":["S02","S07"],"volunteers":["V02","V05"]},
+  {"username":"coordinator-central","area":"Central","shelters":["S03","S09"],"volunteers":["V07","V09"]},
+  {"username":"coordinator-west","area":"West","shelters":["S04","S08"],"volunteers":["V03","V06"]},
+  {"username":"coordinator-south","area":"South","shelters":["S05","S10"],"volunteers":["V08","V11"]}
+]

@@ -9,7 +9,6 @@ import React, {
 import {
   motion,
   MotionConfig,
-  useReducedMotion,
   animate,
   useSpring,
   AnimatePresence,
@@ -1081,14 +1080,14 @@ function Solver() {
 }
 function Foundations() {
   const colors = [
-      "Fog paper",
+      "Cream",
       "Bone",
       "Ink navy",
-      "Cold steel",
-      "Delivered",
+      "Lake",
+      "Coral",
       "High / conflict",
     ],
-    values = ["#ECEAE4", "#FAF8F2", "#0E1B2C", "#5B7FA6", "#F2A33A", "#D6402F"];
+    values = ["#F4E9D8", "#FCF6ED", "#091F2A", "#134E6F", "#FF8A5B", "#D6402F"];
   return (
     <section
       tabIndex={-1}
@@ -1114,12 +1113,12 @@ function Foundations() {
       <div className="fb-spec">
         <h3>Typography</h3>
         <div>
-          <div className="fb-figure">Yamuna East · 39</div>Fraunces / Display 72
+          <div className="fb-figure">Yamuna East · 39</div>Manrope / Display 72
           · Figures 48 · Titles 32
-          <p style={{ fontSize: 18 }}>Geist / Dispatch information</p>Lead 18 ·
+          <p style={{ fontSize: 18 }}>Manrope / Dispatch information</p>Lead 18 ·
           Body 16 · Controls 14
           <p>
-            <code>Geist Mono / S02　28.649° N　77.301° E</code>
+            <code>Space Mono / S02　28.649° N　77.301° E</code>
           </p>
           <span className="fb-cap">Identifiers 13 · Labels 11</span>
         </div>
@@ -1172,8 +1171,15 @@ export default function Manual() {
   const [night, shift] = useState(false),
     [mode, setMode] = useState("Default"),
     [current, mark] = useState(1);
-  const prefers = useReducedMotion(),
-    reduce = !!prefers || mode === "Reduced motion",
+  const [prefers, setPrefers] = useState(false);
+  useEffect(() => {
+    const query = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const sync = () => setPrefers(query.matches);
+    sync();
+    query.addEventListener("change", sync);
+    return () => query.removeEventListener("change", sync);
+  }, []);
+  const reduce = prefers || mode === "Reduced motion",
     off = ["Disabled", "Loading"].includes(mode);
   useEffect(() => {
     function update() {

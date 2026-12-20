@@ -7,12 +7,12 @@
   --stagger: 40ms;
   --out: cubic-bezier(0.2, 0.75, 0.25, 1);
   --both: cubic-bezier(0.65, 0, 0.35, 1);
-  --fog: #eceae4;
-  --bone: #faf8f2;
-  --ink: #0e1b2c;
-  --steel: #5b7fa6;
+  --fog: #f4e9d8;
+  --bone: #fcf6ed;
+  --ink: #091f2a;
+  --steel: #134e6f;
   --signal: #d6402f;
-  --saffron: #f2a33a;
+  --saffron: #ff8a5b;
   --paper: var(--fog);
   --sheet: var(--bone);
   --type: var(--ink);
@@ -22,11 +22,11 @@
   --line: #cbc9bf;
   --wash: #dbe3e8;
   --art: #365a7c;
-  --blue: #335b81;
+  --blue: #973a18;
   --red: #a82d22;
-  --heat: #814700;
+  --heat: #913509;
   --pale: #ece1cd;
-  --dusk: #18283a;
+  --dusk: #0b2633;
   --s1: 4px;
   --s2: 8px;
   --s3: 12px;
@@ -38,9 +38,9 @@
   --data: 2px;
   --control: 6px;
   --drawer: 16px;
-  --display-face: "Manual Fraunces", Georgia, serif;
-  --sans: "Manual Geist", Arial, sans-serif;
-  --code: "Manual Mono", monospace;
+  --display-face: var(--manrope, "Journey Sans"), Arial, sans-serif;
+  --sans: var(--manrope, "Journey Sans"), Arial, sans-serif;
+  --code: var(--space-mono, "Journey Mono"), monospace;
   --display-size: clamp(48px, 5.6vw, 80px);
   --figure-size: clamp(36px, 3.65vw, 52px);
   --title-size: clamp(26px, 2.5vw, 34px);
@@ -55,33 +55,15 @@
   color-scheme: dark;
   --paper: var(--ink);
   --sheet: var(--dusk);
-  --type: #f1eee6;
-  --quiet: #bcc2c3;
+  --type: #f4e9d8;
+  --quiet: #b7c4c7;
   --mid: #9eaab4;
   --edge: #627382;
   --line: #3f5063;
   --art: #98b8ce;
   --wash: #293e51;
-  --blue: #a7c7e3;
+  --blue: #ff996e;
   --red: #ff9f91;
-  --heat: var(--saffron);
+  --heat: #ffb891;
   --pale: #513c27;
-}
-@font-face {
-  font-family: "Manual Fraunces";
-  src: url("./fonts/fraunces.woff2") format("woff2");
-  font-weight: 100 900;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Manual Geist";
-  src: url("./fonts/geist.woff2") format("woff2");
-  font-weight: 100 900;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Manual Mono";
-  src: url("./fonts/geist-mono.woff2") format("woff2");
-  font-weight: 100 900;
-  font-display: swap;
 }

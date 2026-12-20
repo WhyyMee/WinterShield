@@ -87,6 +87,6 @@ for (const width of [360, 768, 1440])
       await page.keyboard.press("Escape");
       await expect(page.getByRole("dialog")).toHaveCount(0);
       await page.getByRole("button", { name: "Replay claims" }).click();
-      await expect(page.getByRole("alert")).toContainText("409");
+      await expect(page.locator(".fieldbook").getByRole("alert")).toContainText("409");
     },
   );

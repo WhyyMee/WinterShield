@@ -1,9 +1,10 @@
+import { useEffects, ScrollTools, Shortcuts, MotionSwitch } from "./effects";
 import { useState, useEffect, useMemo } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
-  Shield,
-  Snowflake,
+  Bell,
+  ArrowUp,
   LayoutDashboard,
   Map,
   Route,
@@ -12,7 +13,6 @@ import {
   PlayCircle,
   Moon,
   Sun,
-  MapPin,
   UserRound,
   Layers,
   Shirt,
@@ -23,6 +23,7 @@ import {
 } from "lucide-react";
 import {
   api,
+  cloudActor,
   people,
   live,
   disclaimer,
@@ -36,12 +37,14 @@ import type { Board, Load } from "../lib/generated";
 import { Button } from "./ui/button";
 import { Sheet } from "./ui/sheet";
 import { ErrorBox, Walkthrough } from "./common";
-import { Sky } from "./sky";
+import { Sky, Horizon, Wordmark, CollectionGallery } from "./sky";
 import { Dashboard, Held } from "./dashboard";
 import { Atlas } from "./atlas";
 import { Optimizer } from "./optimizer";
 import { Volunteer } from "./volunteer";
 import { Replan } from "./replan";
+import { Notifications, useInbox } from "./notifications";
+import { CloudLedger } from "./cloud-ledger";
 import { Demo } from "./demo";
 const pages = [
   "Dashboard",
@@ -58,9 +61,19 @@ const titles = [
   "Replanning",
   "Priority review",
   "Demo console",
+  "Notifications",
 ];
-const glyphs = [LayoutDashboard, Map, Route, Shuffle, ShieldAlert, PlayCircle];
+const glyphs = [
+  LayoutDashboard,
+  Map,
+  Route,
+  Shuffle,
+  ShieldAlert,
+  PlayCircle,
+  Bell,
+];
 export type Work = {
+  cloud: boolean;
   s: Session;
   a: API;
   b: Board;
@@ -73,7 +86,18 @@ export type Work = {
   walk: () => void;
 };
 export function Workspace() {
-  const [page, go] = useState(0),
+  const [cloud, onCloud] = useState(false);
+  const [ready, start] = useState(false);
+  useEffect(() => {
+    const actor = cloudActor();
+    if (actor) {
+      role(actor);
+      onCloud(true);
+    }
+    start(true);
+  }, []);
+  const [page, setPage] = useState(0),
+    { still: paused, toggle } = useEffects(),
     [who, role] = useState<Role>("dispatcher"),
     [light, theme] = useState(false),
     [walk, show] = useState(false);
@@ -84,16 +108,43 @@ export function Workspace() {
   });
   const [report, setReport] = useState<Plan | null>(null),
     client = useQueryClient(),
-    less = useReducedMotion();
+    less = useReducedMotion() || paused;
   useEffect(() => {
-    theme(localStorage.getItem("theme") === "light");
+    try {
+      theme(localStorage.getItem("theme") === "light");
+    } catch {
+      /* Ephemeral browser */
+    }
   }, []);
   useEffect(() => {
     document.documentElement.dataset.theme = light ? "light" : "dark";
   }, [light]);
+  function go(next: number) {
+    if (cloudActor() && next === 5) {
+      window.location.assign("/demo");
+      return;
+    }
+    setPage(next);
+    requestAnimationFrame(() => {
+      const el = document.getElementById("dispatch");
+      if (!el) return;
+      el.scrollIntoView({
+        behavior: next === page && !less ? "smooth" : "instant",
+        block: "start",
+      });
+      el.focus({ preventScroll: true });
+    });
+  }
   const a = useMemo(() => api(s, who), [s, who]),
     co = who === "dispatcher";
+  const navPages = cloud && co ? [...pages, "Notifications"] : pages;
+  const inbox = useInbox(cloud && co, page === 6);
+  const myTeam = inbox.data?.teams.find(
+    (t) => t.username === inbox.data.viewer,
+  );
+  const count = inbox.data?.pending.length;
   const read = useQuery({
+    enabled: ready,
     queryKey: ["run", s, who],
     queryFn: async () => {
       const [b, t] = await Promise.all([
@@ -121,6 +172,7 @@ export function Workspace() {
           s,
           a,
           b,
+          cloud,
           tasks: t.tasks,
           refresh,
           go,
@@ -133,18 +185,36 @@ export function Workspace() {
   const held = b?.zones.filter((z) => z.status === "held").length;
   return (
     <>
+      <ScrollTools still={paused} />
       <a href="#main" className="skip">
         Skip to content
       </a>
-      <header>
+      {co && page === 0 && (
+        <Horizon
+          b={b ?? undefined}
+          item={s.item}
+          pages={navPages}
+          go={go}
+          paused={paused}
+          toggle={toggle}
+        />
+      )}
+      <header id="dispatch" tabIndex={-1}>
         <div className="shell top">
-          <div className="row brand">
-            <span className="logo">
-              <Shield />
-              <Snowflake />
-            </span>
-            WinterShield
-          </div>
+          <button
+            className="back-home"
+            title="WinterShield home"
+            onClick={() => {
+              if (!co && !cloud) role("dispatcher");
+              setPage(0);
+              window.scrollTo({
+                top: 0,
+                behavior: less ? "instant" : "smooth",
+              });
+            }}
+          >
+            <Wordmark />
+          </button>
           <span
             className={"tag mode " + (live ? "good" : "")}
             data-testid="mode"
@@ -153,48 +223,97 @@ export function Workspace() {
             {live ? "LIVE" : "MOCK DATA"}
           </span>
           <div className="row controls">
+            <MotionSwitch still={paused} toggle={toggle} />
             <button
               className="icon"
               aria-label={light ? "Dark theme" : "Light theme"}
               onClick={() => {
-                localStorage.setItem("theme", light ? "dark" : "light");
+                try {
+                  localStorage.setItem("theme", light ? "dark" : "light");
+                } catch {
+                  /* Keep the tab-local preference */
+                }
                 theme(!light);
               }}
             >
               {light ? <Moon /> : <Sun />}
             </button>
-            <label className="actor">
-              <UserRound />
-              <select
-                aria-label="Acting as"
-                value={who}
-                onChange={(e) => {
-                  role(e.target.value as Role);
-                  go(0);
-                }}
+            {cloud ? (
+              <form
+                className="cloud-identity"
+                method="post"
+                action="/auth/logout"
               >
-                {(Object.keys(people) as Role[]).map((k) => (
-                  <option key={k} value={k}>
-                    {people[k]}
-                  </option>
-                ))}
-              </select>
-            </label>
+                <span
+                  title={
+                    document.querySelector<HTMLMetaElement>(
+                      'meta[name="ws-user"]',
+                    )?.content
+                  }
+                >
+                  {co
+                    ? myTeam
+                      ? myTeam.area +
+                        " · " +
+                        (myTeam.available ? "On duty" : "Off duty")
+                      : "Coordinator"
+                    : who}
+                </span>
+                <button type="submit" className="link">
+                  Sign out
+                </button>
+              </form>
+            ) : (
+              <label className="actor">
+                <UserRound />
+                <select
+                  aria-label="Acting as"
+                  value={who}
+                  onChange={(e) => {
+                    role(e.target.value as Role);
+                    go(0);
+                  }}
+                >
+                  {(Object.keys(people) as Role[]).map((k) => (
+                    <option key={k} value={k}>
+                      {people[k]}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            )}
           </div>
         </div>
         {co && (
           <nav className="shell row" aria-label="Coordinator">
-            {pages.map((p, i) => {
+            {navPages.map((p, i) => {
               const I = glyphs[i];
               return (
                 <button
                   key={p}
-                  className={"nav " + (i === 5 ? "demoLink" : "")}
+                  className={
+                    "nav " + (i === 5 ? "demoLink" : i === 6 ? "ngo-tab" : "")
+                  }
                   aria-current={page === i ? "page" : undefined}
                   onClick={() => go(i)}
                 >
                   <I />
-                  {p}
+                  {cloud && i === 5 ? "Isolated demo" : p}
+                  {i === 6 && (
+                    <strong
+                      aria-live="polite"
+                      className="inbox-count"
+                      aria-label={
+                        inbox.isError
+                          ? "Inbox unavailable"
+                          : count == null
+                            ? "Checking requests"
+                            : count + " pending"
+                      }
+                    >
+                      {inbox.isError ? "!" : (count ?? "…")}
+                    </strong>
+                  )}
                   {i === 4 && held ? " (" + held + ")" : null}
                   {page === i && (
                     <motion.span
@@ -210,59 +329,107 @@ export function Workspace() {
       </header>
       <main className="shell" id="main">
         {co && (
-          <div className="hero">
-            <Sky />
-            <div className="relative">
-              <div className="kicker row">
-                <MapPin />
-                Delhi · Winter response
+          <div
+            key={"head" + page}
+            className={
+              page === 0 ? "dispatch-title" : "dispatch-title panorama"
+            }
+          >
+            {page !== 0 && <Sky paused={paused} />}
+            <div>
+              <div className="dispatch-caption">
+                {String(page + 1).padStart(2, "0")} / {navPages[page]}
               </div>
-              <h1>{titles[page]}</h1>
-              <p>{b ? source(b) : "Delhi relief network"}</p>
+              {page === 0 ? (
+                <h2>
+                  Relief overview.
+                  <br />
+                  <span>
+                    {s.item === "blanket" ? "Blankets" : "Jackets"} across
+                    Delhi.
+                  </span>
+                </h2>
+              ) : (
+                <h1>{titles[page]}</h1>
+              )}
+            </div>
+            <p>
+              {page === 6
+                ? "NGO requests · Blankets and jackets"
+                : b
+                  ? source(b)
+                  : "Delhi relief network"}
+            </p>
+          </div>
+        )}
+        {page !== 6 && (
+          <div className="spread row toolbar">
+            <div className="switch" role="group" aria-label="Supply item">
+              {(["blanket", "jacket"] as const).map((k, i) => (
+                <button
+                  key={k}
+                  aria-pressed={s.item === k}
+                  onClick={() => {
+                    if (k !== s.item) {
+                      setReport(null);
+                      set({ ...s, item: k });
+                    }
+                  }}
+                >
+                  {i ? <Shirt /> : <Layers />}
+                  {i ? "Jackets" : "Blankets"}
+                </button>
+              ))}
+            </div>
+            <div className="row">
+              {co && (
+                <Button variant="ghost" onClick={() => show(true)}>
+                  <PanelTopOpen />
+                  Walkthrough
+                </Button>
+              )}
+              <button
+                aria-label="Refresh data"
+                className="icon"
+                onClick={() => refresh()}
+              >
+                <RefreshCw />
+              </button>
             </div>
           </div>
         )}
-        <div className="spread row toolbar">
-          <div className="switch" role="group" aria-label="Supply item">
-            {(["blanket", "jacket"] as const).map((k, i) => (
-              <button
-                key={k}
-                aria-pressed={s.item === k}
-                onClick={() => {
-                  if (k !== s.item) {
-                    setReport(null);
-                    set({ ...s, item: k });
-                  }
-                }}
-              >
-                {i ? <Shirt /> : <Layers />}
-                {i ? "Jackets" : "Blankets"}
-              </button>
-            ))}
-          </div>
-          <div className="row">
-            {co && (
-              <Button variant="ghost" onClick={() => show(true)}>
-                <PanelTopOpen />
-                Walkthrough
-              </Button>
-            )}
-            <button
-              aria-label="Refresh data"
-              className="icon"
-              onClick={() => refresh()}
-            >
-              <RefreshCw />
+        {co && cloud && page === 0 && myTeam && !myTeam.available && (
+          <div className="notice shift-nudge">
+            <Bell /> {myTeam.area} · Off duty
+            {inbox.data?.queued ? " · " + inbox.data.queued + " waiting" : ""}
+            <button className="link" onClick={() => go(6)}>
+              Open Notifications to start a shift
             </button>
           </div>
-        </div>
-        {read.isPending && (
+        )}
+        {co && page === 0 && b && (
+          <>
+            <div className="quick-access">
+              <Shortcuts still={paused} />
+              {cloud && (
+                <CloudLedger
+                  api={a}
+                  item={s.item}
+                  version={b.snapshot_version}
+                />
+              )}
+            </div>
+            <CollectionGallery b={b} item={s.item} />
+          </>
+        )}
+        {page !== 6 && read.isPending && (
           <div className="skeleton" role="status">
             Loading {s.item} records…
           </div>
         )}
-        <ErrorBox error={read.error} />
-        {b &&
+        {page !== 6 && <ErrorBox error={read.error} />}
+        {page !== 6 &&
+          b &&
           b.zones.some((z) =>
             z.issues.some((x) => x.includes("Open-Meteo")),
           ) && (
@@ -283,21 +450,35 @@ export function Workspace() {
             exit={{ opacity: 0 }}
             transition={{ duration: less ? 0 : 0.16 }}
           >
-            {co
-              ? w &&
-                [
-                  <Dashboard key="d" w={w} />,
-                  <Atlas key="m" w={w} />,
-                  <Optimizer key="o" w={w} />,
-                  <Replan key="r" w={w} />,
-                  <Held key="h" w={w} />,
-                  <Demo key="e" w={w} />,
-                ][page]
-              : t && <Volunteer {...{ a, s, t, who, refresh }} />}
+            {co && cloud && page === 6 ? (
+              <Notifications clearPlan={() => setReport(null)} inbox={inbox} />
+            ) : co ? (
+              w &&
+              [
+                <Dashboard key="d" w={w} />,
+                <Atlas key="m" w={w} />,
+                <Optimizer key="o" w={w} />,
+                <Replan key="r" w={w} />,
+                <Held key="h" w={w} />,
+                <Demo key="e" w={w} />,
+              ][page]
+            ) : (
+              t && <Volunteer {...{ a, s, t, who, refresh }} />
+            )}
           </motion.div>
         </AnimatePresence>
       </main>
-      <footer className="shell">{disclaimer}</footer>
+      <footer className="shell horizon-foot">
+        <Wordmark />
+        <p>{disclaimer}</p>
+        <button
+          onClick={() =>
+            window.scrollTo({ top: 0, behavior: less ? "instant" : "smooth" })
+          }
+        >
+          Back to top <ArrowUp />
+        </button>
+      </footer>
       {walk && (
         <Sheet title="Walkthrough" close={() => show(false)}>
           <Walkthrough />

@@ -1,3 +1,5 @@
+> **Historical interface notes.** Use the [current README](../README.md) for source checkout, deployment and test instructions. Current cloud sign-in and request routing supersede the earlier limitations below.
+
 # WinterShield · Delhi relief interface
 
 ## Run locally

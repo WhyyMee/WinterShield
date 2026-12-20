@@ -1,0 +1,56 @@
+
+Running 32 tests using 2 workers
+
+(node:33) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:32) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 tests/dispatch.spec.ts:32:1 › mode badge, item isolation, coordinator approval and reconciliation (8.8s)
+  ✓   3 tests/dispatch.spec.ts:45:1 › 360 px volunteer claim, release, pickup, handoff without overflow (7.3s)
+  ✓   4 tests/dispatch.spec.ts:70:1 › race two claims and review reduction (12.1s)
+  ✓   5 tests/dispatch.spec.ts:94:1 › stale approval shows latest state and recovery (5.4s)
+  ✓   6 tests/dispatch.spec.ts:115:1 › blocked tiles keep list and keyboard drawer usable (3.1s)
+  ✓   7 tests/dispatch.spec.ts:128:1 › hold reason, blank note rejection and reduced motion (2.9s)
+  ✓   8 tests/dispatch.spec.ts:161:1 › counter and stock pipeline walkthrough · both branches (2.6s)
+  ✓   2 tests/design.spec.ts:15:3 › Field manual · 360px at 4x slowdown (43.6s)
+Dashboard dark []
+Dashboard light []
+  ✓   9 tests/dispatch.spec.ts:194:3 › axe · Dashboard (5.2s)
+Map dark []
+Map light []
+  ✓  11 tests/dispatch.spec.ts:194:3 › axe · Map (4.8s)
+Optimizer dark []
+Optimizer light []
+  ✓  12 tests/dispatch.spec.ts:194:3 › axe · Optimizer (6.1s)
+Replanning dark []
+Replanning light []
+  ✓  13 tests/dispatch.spec.ts:194:3 › axe · Replanning (4.2s)
+Held zones dark []
+Held zones light []
+  ✓  14 tests/dispatch.spec.ts:194:3 › axe · Held zones (5.4s)
+Demo dark []
+Demo light []
+  ✓  15 tests/dispatch.spec.ts:194:3 › axe · Demo (4.2s)
+Volunteer dark []
+Volunteer light []
+  ✓  16 tests/dispatch.spec.ts:194:3 › axe · Volunteer (6.8s)
+  ✓  17 tests/dispatch.spec.ts:241:1 › map pins, dashed proposals and drawer with deterministic tiles (3.0s)
+  ✓  10 tests/design.spec.ts:15:3 › Field manual · 768px at 4x slowdown (43.4s)
+Dashboard renderer main-thread busy % 21.66 RAF fps 24.0
+  ✓  18 tests/dispatch.spec.ts:250:1 › motion enabled · dashboard main-thread sample (6.1s)
+  ✓  20 tests/map.spec.ts:20:3 › only the site origin reaches tiles with document policy same-origin (2.7s)
+  ✓  21 tests/map.spec.ts:20:3 › only the site origin reaches tiles with document policy no-referrer (2.5s)
+  ✓  22 tests/map.spec.ts:37:3 › reject tile 403 with image body (2.4s)
+  ✓  23 tests/map.spec.ts:37:3 › reject tile 429 with image body (1.8s)
+  ✓  24 tests/map.spec.ts:37:3 › reject tile 503 with image body (2.5s)
+  ✓  25 tests/map.spec.ts:37:3 › reject tile 200 invalid data (2.0s)
+  ✓  26 tests/motion.spec.ts:15:3 › public guide, request and inventory fit 360 (2.4s)
+  ✓  27 tests/motion.spec.ts:15:3 › public guide, request and inventory fit 768 (3.0s)
+  ✓  28 tests/motion.spec.ts:15:3 › public guide, request and inventory fit 1440 (3.8s)
+  ✓  29 tests/motion.spec.ts:63:1 › parallax moves at a different rate and pause persists (2.2s)
+  ✓  30 tests/motion.spec.ts:101:1 › NGO total and copyable reference with an isolated response (1.1s)
+  ✓  31 tests/motion.spec.ts:133:3 › axe public welcome (1.6s)
+  ✓  32 tests/motion.spec.ts:133:3 › axe public request (784ms)
+  ✓  19 tests/design.spec.ts:15:3 › Field manual · 1440px at 4x slowdown (37.4s)
+
+  32 passed (2.1m)

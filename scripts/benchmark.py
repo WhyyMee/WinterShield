@@ -68,7 +68,7 @@ def benchmark(out, seconds=2.0):
         "seed": SEED,
         "per_stage_s": seconds,
         "idle": False,
-        "idle_note": "Shared interactive Mac, no idle isolation asserted.",
+        "idle_note": "Shared execution environment. Other release checks may be running.",
         "started_utc": datetime.now(UTC).isoformat(),
         "load_average_start": os.getloadavg() if hasattr(os, "getloadavg") else None,
         "scope": "Warm imports. Includes ledger read, projection, FCFS, CP-SAT, packing and comparison. Excludes seed, writes and network.",

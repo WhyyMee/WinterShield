@@ -1,0 +1,52 @@
+[
+  [
+    "V02",
+    409,
+    {
+      "detail": "Task already taken",
+      "current": {
+        "origin_id": "O2",
+        "demand_id": "S05-blanket",
+        "quantity": 5,
+        "task_id": "72984bd4230a4952b3795162180536df",
+        "shelter_id": "S05",
+        "item": "blanket",
+        "request_revision": 1,
+        "committed": 5,
+        "collected": false,
+        "owner_id": null,
+        "parent_id": null,
+        "status": "CLAIMED",
+        "version": 2
+      }
+    }
+  ],
+  [
+    "V05",
+    200,
+    {
+      "request_id": "00a3efaf-47b7-43cb-bc6a-ca4b44d15278",
+      "sequence": 17,
+      "tasks": [
+        {
+          "origin_id": "O2",
+          "demand_id": "S05-blanket",
+          "quantity": 5,
+          "task_id": "72984bd4230a4952b3795162180536df",
+          "version": 2,
+          "item": "blanket",
+          "shelter_id": "S05",
+          "request_revision": 1,
+          "parent_id": null,
+          "owner_id": "V05",
+          "status": "CLAIMED",
+          "collected": false,
+          "committed": 5
+        }
+      ],
+      "stock": [],
+      "requests": [],
+      "plans": []
+    }
+  ]
+]

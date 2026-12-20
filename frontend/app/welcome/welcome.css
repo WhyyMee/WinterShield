@@ -1,0 +1,317 @@
+.gate .horizon {
+  min-height: max(620px, 100svh);
+}
+.gate .horizon-scene:after {
+  background:
+    linear-gradient(90deg, #071e2ce8 0%, #091f2a96 38%, #08182419 78%),
+    linear-gradient(0deg, #061720bd, transparent 44%, #06172018 69%, #0617208a);
+}
+.gate .horizon-head,
+.gate .horizon-type,
+.gate .horizon-bottom {
+  padding-inline: 6vw;
+}
+.gate-controls,
+.gate-controls button,
+.gate-actions,
+.gate-actions a,
+.gate footer a,
+.guide-label,
+.guide-scale,
+.gate-step button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.gate-controls {
+  gap: 30px;
+}
+.gate-controls button,
+.gate footer a,
+.guide-label {
+  font: 11px var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  min-height: 44px;
+}
+.gate-controls button:hover,
+.gate footer a:hover {
+  color: var(--coral);
+}
+.gate .horizon h1 {
+  font-size: clamp(72px, 10.55vw, 202px);
+  letter-spacing: -0.028em;
+  margin-block: 0.16em 0.2em;
+}
+.gate .horizon-type .gate-intro,
+.gate .horizon-type .gate-hint {
+  font: 500 clamp(17px, 1.45vw, 25px)/1.55 var(--ui);
+  letter-spacing: 0;
+  text-transform: none;
+  text-wrap: balance;
+  max-width: 43ch;
+  animation: horizon-enter 0.5s var(--sweep) 0.12s both;
+}
+.gate .horizon-type .gate-hint {
+  font-size: 14px;
+  margin-top: 15px;
+  color: #fff6ea;
+  animation-delay: 0.25s;
+}
+.gate-actions {
+  margin-top: clamp(26px, 5vh, 54px);
+  animation: horizon-enter 0.6s var(--sweep) 0.18s both;
+}
+.gate-actions a {
+  justify-content: space-between;
+  min-height: 59px;
+  padding: 1rem 1.55rem;
+  gap: 38px;
+  font-size: 15px;
+  font-weight: 750;
+  transition:
+    background 0.22s,
+    color 0.22s;
+}
+.gate-login {
+  color: var(--ocean);
+  background: var(--coral);
+}
+.gate-actions .request {
+  background: #091f2a9e;
+  border: 1px solid #f4e9d8ac;
+  min-width: 170px;
+}
+.gate-actions .request:after {
+  content: "";
+  width: 19px;
+  height: 19px;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round' d='M7 17 17 7 M7 7h10v10'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.gate-actions a:hover,
+.gate-actions a:focus-visible {
+  background: var(--cream);
+  color: var(--ocean);
+}
+.gate-actions svg,
+.gate-actions a:after,
+.gate-controls svg {
+  transition: transform 0.3s var(--sweep);
+}
+.gate-actions a:hover svg,
+.gate-actions a:hover:after {
+  transform: translate(3px, -3px);
+}
+.gate-controls button:first-child:hover svg {
+  transform: translateY(3px);
+}
+.gate .horizon-meta {
+  min-height: 72px;
+  font-size: 11px;
+}
+.gate .horizon-meta button {
+  font-size: 11px;
+}
+.gate-error:not(:empty) {
+  border-left: 3px solid var(--coral);
+  background: var(--ocean);
+  padding: 1rem;
+  margin-top: 1rem;
+}
+.gate-guide {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8vw;
+  padding: clamp(60px, 8vw, 142px) 2.2vw;
+  align-items: center;
+}
+.gate-guide h2 {
+  font: 800 clamp(44px, 5.6vw, 98px)/1.05 var(--ui);
+  letter-spacing: -0.035em;
+  margin-bottom: 42px;
+}
+.gate-steps {
+  border-bottom: 1px solid var(--line);
+}
+.gate-step {
+  border-top: 1px solid var(--line);
+}
+.gate-step button {
+  width: 100%;
+  min-height: 72px;
+  font-size: clamp(17px, 1.5vw, 26px);
+  text-align: left;
+  font-weight: 700;
+  gap: 24px;
+}
+.gate-step small {
+  font: 12px var(--mono);
+  color: var(--muted);
+}
+.gate-step svg {
+  margin-left: auto;
+  transition: transform 0.35s var(--sweep);
+}
+.gate-step [aria-expanded="true"] svg {
+  transform: rotate(90deg);
+}
+.gate-step button:hover,
+.gate-step button[aria-expanded="true"] {
+  color: var(--coral);
+}
+.gate-step p {
+  font-size: 16px;
+  line-height: 1.65;
+  margin: 0 0 26px 39px;
+  max-width: 44ch;
+  animation: horizon-enter 0.36s var(--sweep);
+}
+.guide-visual {
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  min-height: 0;
+  aspect-ratio: 1;
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  padding: 2.4vw;
+  gap: 16px;
+}
+.guide-photo {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(0deg, #031a26d9, transparent 55%),
+    url(/places.webp) var(--side) center/300% auto;
+  animation: guide-in 0.56s var(--sweep);
+}
+@keyframes guide-in {
+  from {
+    opacity: 0.45;
+    transform: scale(1.05);
+  }
+}
+.guide-label {
+  font-weight: 600;
+}
+.guide-scale {
+  gap: 8px;
+}
+.guide-scale span {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #f4e9d8aa;
+  border-radius: 50%;
+  font: 12px var(--mono);
+  background: #091f2ab3;
+}
+.guide-scale .reached {
+  background: var(--coral);
+  color: var(--ocean);
+  border-color: var(--coral);
+}
+.gate .horizon-foot {
+  margin-top: 0;
+}
+@media (max-width: 960px) {
+  .gate-guide {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .guide-visual {
+    width: 100%;
+    min-height: 0;
+    aspect-ratio: 1.65;
+    padding: 24px;
+  }
+  .gate .horizon h1 {
+    font-size: 13.6vw;
+  }
+  .gate .horizon .lake-photo {
+    background-position: 67% center;
+  }
+  .gate .horizon-scene:after {
+    background:
+      linear-gradient(0deg, #041a27e0, #071e2c63 66%, #061821aa),
+      linear-gradient(90deg, #06182477, transparent);
+  }
+}
+@media (max-width: 590px) {
+  .gate .horizon-head {
+    padding-inline: 5vw;
+  }
+  .gate-controls {
+    gap: 10px;
+  }
+  .gate-controls button,
+  .gate .horizon-meta,
+  .gate .horizon-meta button {
+    font-size: 9px;
+    letter-spacing: 0.06em;
+    gap: 6px;
+  }
+  .gate .horizon h1 {
+    margin-block: 0.48em;
+  }
+  .gate .horizon-type {
+    justify-content: end;
+    padding-bottom: 6vh;
+  }
+  .gate-actions {
+    display: grid;
+    gap: 10px;
+    width: 100%;
+  }
+  .gate-actions a {
+    min-height: 52px;
+    padding: 14px 19px;
+  }
+  .gate .horizon-type .gate-hint {
+    font-size: 13px;
+  }
+  .gate .horizon-meta {
+    min-height: 60px;
+  }
+  .gate .horizon .lake-photo {
+    background-position: 77% center;
+  }
+  .gate .horizon-scene:after {
+    background: linear-gradient(
+      0deg,
+      #041925ed 6%,
+      #041925ab 50%,
+      #04192529 80%,
+      #041925a6
+    );
+  }
+  .gate .horizon-meta span, .gate .horizon-meta button {white-space:nowrap}
+  .gate .horizon-meta span {
+    gap: 5px;
+  }
+  .gate .horizon-meta i {
+    margin-inline: 2px;
+  }
+  .gate-step p {
+    font-size: 15px;
+  }
+  .guide-visual {
+    padding: 14px;
+  }
+  .guide-label {
+    font-size: 10px;
+  }
+  .gate .horizon-foot {
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+  .gate footer a {
+    font-size: 10px;
+    gap: 5px;
+    letter-spacing: 0.05em;
+  }
+}

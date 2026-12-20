@@ -1,3 +1,4 @@
+import { Distribution } from "./distribution";
 import { useState } from "react";
 import {
   BarChart,
@@ -251,6 +252,13 @@ export function Comparison({ p }: { p: Plan }) {
   );
 }
 export function Optimizer({ w }: { w: Work }) {
+  const [focus, inspect] = useState<number | null>(null);
+  const explain = [
+    "First, maximize the lowest coverage across reachable shelters with demand. Commitments count toward coverage. The result uses basis points, where 10,000 means 100%.",
+    "Keep minimum coverage fixed. Prioritize each additional unit using the shelter score multiplied by 100 and rounded to an integer.",
+    "Keep coverage and priority fixed. Minimize units multiplied by straight-line metres, across all proposed trips.",
+    "Break remaining ties by minimizing the quantity-weighted rank of origin and shelter IDs in sorted order.",
+  ];
   const [pending, set] = useState(""),
     [err, error] = useState<unknown>(),
     [ok, done] = useState(false),
@@ -308,19 +316,30 @@ export function Optimizer({ w }: { w: Work }) {
               Icon = !working && step?.status === "OPTIMAL" ? Check : Circle;
             return (
               <li key={name} className={working ? "working" : ""}>
-                <Icon />
-                {i + 1}. {name}
-                <small>
-                  {working
-                    ? "Pending result"
-                    : step
-                      ? step.status + " · " + (step.value ?? "—")
-                      : "Waiting"}
-                </small>
+                <button
+                  onClick={() => inspect(focus === i ? null : i)}
+                  aria-expanded={focus === i}
+                >
+                  <Icon />
+                  {i + 1}. {name}
+                  <small>
+                    {working
+                      ? "Pending result"
+                      : step
+                        ? step.status + " · " + (step.value ?? "—")
+                        : "View calculation"}
+                  </small>
+                </button>
               </li>
             );
           })}
         </ol>
+        {focus !== null && (
+          <p className="stage-explain" role="status">
+            {explain[focus]}
+          </p>
+        )}
+        <Distribution key={s.item + b.snapshot_version} w={w} />
         <div role="status" aria-live="polite">
           {pending ? (
             pending + "…"

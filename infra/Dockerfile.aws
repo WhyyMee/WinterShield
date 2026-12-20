@@ -1,0 +1,11 @@
+FROM public.ecr.aws/lambda/python:3.12
+COPY infra/cloud.lock /tmp/cloud.lock
+RUN python -m pip install --no-cache-dir --require-hashes --only-binary=:all: --target "${LAMBDA_TASK_ROOT}" -r /tmp/cloud.lock
+COPY backend ./backend
+COPY scripts/seed_demo.py ./scripts/seed_demo.py
+COPY config ./config
+COPY data ./data
+COPY frontend/out ./frontend/out
+COPY WinterShield-Preview.html .
+RUN chmod -R a+rX "${LAMBDA_TASK_ROOT}" && python -c 'from backend.wintershield.cloud import handler; from backend.wintershield.planning import load_snapshot; load_snapshot("blanket"); load_snapshot("jacket")'
+CMD ["backend.wintershield.cloud.handler"]

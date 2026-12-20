@@ -6,7 +6,7 @@
     "dev": "next dev -H 127.0.0.1",
     "build": "next build",
     "start": "cd .. && python -m scripts.web_demo",
-    "generate": "node scripts/generate.mjs",
+    "generate": "node scripts/generate.mjs && node scripts/generate.mjs --intake",
     "check": "tsc --noEmit",
     "test": "playwright test",
     "audit:ui": "node scripts/audit.mjs",

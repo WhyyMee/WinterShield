@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from "react";
+import { Button } from "./ui/button";
+import { streetTiles } from "../lib/map-tiles";
 import type * as L from "leaflet";
 import { useQuery } from "@tanstack/react-query";
 import { useReducedMotion } from "framer-motion";
@@ -13,6 +15,8 @@ export function Atlas({ w }: { w: Work }) {
     ref = useRef<HTMLDivElement>(null),
     map = useRef<L.Map | null>(null),
     [failed, fail] = useState(false),
+    [diagram, showDiagram] = useState(false),
+    [drawing, draw] = useState<{ lib: typeof L; view: L.Map } | null>(null),
     [selected, pick] = useState(""),
     less = useReducedMotion();
   const routes = useQuery({
@@ -26,63 +30,36 @@ export function Atlas({ w }: { w: Work }) {
   }
   useEffect(() => {
     let cancelled = false,
-      observer: ResizeObserver | undefined,
-      timer: number | undefined;
-    if (failed) return;
+      observer: ResizeObserver | undefined;
+    if (failed && !diagram) return;
     import("leaflet")
       .then((L) => {
         if (!ref.current || cancelled) return;
         const m = (map.current = L.map(ref.current, {
           scrollWheelZoom: false,
+          maxZoom: 19,
           fadeAnimation: !less,
           zoomAnimation: !less,
           attributionControl: true,
         }));
         m.fitBounds(
-          d.shelters.map((h) => [h.lat, h.lon] as L.LatLngTuple),
+          [...d.shelters, ...d.collection_points].map((h) => [h.lat, h.lon] as L.LatLngTuple),
           { padding: [38, 38] },
         );
-        let loaded = false;
-        const fallback = () => {
-          if (!cancelled && !loaded) fail(true);
-        };
-        timer = window.setTimeout(fallback, 8500);
-        L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-          attribution:
-            '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
-          maxZoom: 19,
-        })
-          .on("tileload", () => {
-            loaded = true;
-          })
-          .on("tileerror", () => {
+        if (!diagram) {
+          if (!["https:", "http:"].includes(location.protocol)) {
+            fail(true);
+            return;
+          }
+          const tiles = streetTiles(L);
+          tiles.once("tileerror", () => {
             if (!cancelled) fail(true);
-          })
-          .addTo(m);
+          });
+          tiles.addTo(m);
+        }
+        draw({ lib: L, view: m });
         observer = new ResizeObserver(() => m.invalidateSize());
         observer.observe(ref.current);
-        const seen = new Set<string>();
-        for (const t of routes.data?.optimized.trips || []) {
-          const o = d.collection_points.find(
-              (x) => x.origin_id === t.origin_id,
-            )!,
-            h = d.shelters.find((x) => x.shelter_id === t.shelter_id)!;
-          if (seen.has(t.origin_id + t.shelter_id)) continue;
-          seen.add(t.origin_id + t.shelter_id);
-          L.polyline(
-            [
-              [o.lat, o.lon],
-              [h.lat, h.lon],
-            ],
-            {
-              interactive: false,
-              color: "#195493",
-              weight: 3,
-              dashArray: "7 7",
-              className: "route",
-            },
-          ).addTo(m);
-        }
         d.shelters.forEach((h, i) => {
           const z = b.zones.find((v) => v.zone_id === h.zone_id)!,
             p = z.priority;
@@ -124,7 +101,7 @@ export function Atlas({ w }: { w: Work }) {
             .getElement()
             ?.setAttribute(
               "aria-label",
-              h.name + " · " + (p?.toFixed(2) ?? z.status),
+              h.shelter_id + " · " + h.name + " · " + (p?.toFixed(2) ?? z.status),
             );
         });
         for (const o of d.collection_points)
@@ -139,15 +116,48 @@ export function Atlas({ w }: { w: Work }) {
             }),
           }).addTo(m);
       })
-      .catch(() => fail(true));
+      .catch(() => {
+        if (!cancelled) {
+          fail(true);
+          showDiagram(false);
+        }
+      });
     return () => {
       cancelled = true;
-      clearTimeout(timer);
+      draw(null);
       observer?.disconnect();
       map.current?.remove();
       map.current = null;
     };
-  }, [failed, b, s.item, routes.data, less]);
+  }, [failed, diagram, b.zones, s.item, less]);
+  // Receiving a plan must not tear down the map and request its tiles again.
+  useEffect(() => {
+    if (!drawing || drawing.view !== map.current) return;
+    const lines = drawing.lib.layerGroup().addTo(drawing.view);
+    const seen = new Set<string>();
+    for (const t of routes.data?.optimized.trips || []) {
+      const o = d.collection_points.find(
+          (x) => x.origin_id === t.origin_id,
+        )!,
+        h = d.shelters.find((x) => x.shelter_id === t.shelter_id)!;
+      if (seen.has(t.origin_id + t.shelter_id)) continue;
+      seen.add(t.origin_id + t.shelter_id);
+      drawing.lib.polyline(
+        [
+          [o.lat, o.lon],
+          [h.lat, h.lon],
+        ],
+        {
+          interactive: false,
+          color: "#ba4e23",
+          weight: 3,
+          dashArray: "7 7",
+          className: "route",
+        },
+      ).addTo(lines);
+    }
+    return () => { lines.remove(); };
+  }, [drawing, routes.data, d]);
   function card(id: string, full = false) {
     const h = d.shelters.find((x) => x.shelter_id === id)!,
       z = b.zones.find((v) => v.zone_id === h.zone_id)!,
@@ -215,16 +225,29 @@ export function Atlas({ w }: { w: Work }) {
         Proposed routes · straight-line, not road routes
       </p>
       <ErrorBox error={routes.error} />
-      {failed ? (
-        <div role="status" className="notice">
-          <CloudOff />
-          Map tiles unavailable. Shelter list is active.
-        </div>
-      ) : (
+      {failed && (
+        <>
+          <div role="status" className="notice">
+            <CloudOff />
+            Map tiles unavailable. Shelter list is active.
+          </div>
+          <div className="row">
+            <Button variant="outline" aria-expanded={diagram}
+              onClick={() => showDiagram(!diagram)}>
+              <Navigation />{diagram ? "Hide route diagram" : "Show route diagram"}
+            </Button>
+            <Button variant="ghost" onClick={() => { showDiagram(false); fail(false); }}>
+              Retry map
+            </Button>
+          </div>
+          {diagram && <p>Relative locations only · No street map · North is up</p>}
+        </>
+      )}
+      {(!failed || diagram) && (
         <div
-          className="map"
+          className={diagram ? "map diagram" : "map"}
           role="region"
-          aria-label="Delhi shelter map"
+          aria-label={diagram ? "Delhi route diagram" : "Delhi shelter map"}
           ref={ref}
         />
       )}

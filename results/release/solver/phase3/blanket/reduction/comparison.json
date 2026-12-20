@@ -1,0 +1,360 @@
+{
+  "S02": {
+    "committed": 0,
+    "confirmed": 0,
+    "delta_units": 13,
+    "demand_id": "B02",
+    "fcfs_gap": 25,
+    "fcfs_proposed": 30,
+    "fcfs_reasons": [
+      "stock"
+    ],
+    "optimized_gap": 12,
+    "optimized_proposed": 43,
+    "optimized_reasons": [
+      "stock"
+    ],
+    "priority": 70.66666666666667,
+    "priority_status": "REPLAY",
+    "requested": 55,
+    "shelter_id": "S02"
+  },
+  "affected": [
+    {
+      "actions": [
+        {
+          "approve": "reconfirm",
+          "demand_id": "S01-blanket",
+          "destination_version": 3,
+          "quantity": 20
+        },
+        {
+          "approve": "redirect",
+          "demand_id": "S05-blanket",
+          "destination_version": 1,
+          "quantity": 10
+        }
+      ],
+      "expected_version": 4,
+      "quantity": 30,
+      "requires_approval": true,
+      "surplus": 10,
+      "task_id": "ae376269ddbd4661874333834df89ede"
+    }
+  ],
+  "as_of": "2026-12-18T18:00:00+05:30",
+  "comparison": {
+    "IMPROVEMENTS": [
+      "minimum_coverage_bp"
+    ],
+    "N/A": [],
+    "REGRESSIONS": [
+      "coverage_pp",
+      "distance_m",
+      "unit_metres"
+    ],
+    "TIES": [
+      "unmet_units"
+    ],
+    "delta": {
+      "coverage_pp": {
+        "delta": -6.6666666667,
+        "verdict": "REGRESSION"
+      },
+      "distance_m": {
+        "delta": 9482,
+        "verdict": "REGRESSION"
+      },
+      "minimum_coverage_bp": {
+        "delta": 7800,
+        "verdict": "IMPROVEMENT"
+      },
+      "unit_metres": {
+        "delta": 418298,
+        "verdict": "REGRESSION"
+      },
+      "unmet_units": {
+        "delta": 0,
+        "verdict": "TIE"
+      }
+    },
+    "fcfs": {
+      "committed": 40,
+      "confirmed": 10,
+      "distance_m": 94587,
+      "held_demand_ids": [],
+      "high_priority_coverage": 0.8484848484848485,
+      "high_priority_planned": 140,
+      "high_priority_requested": 165,
+      "item": "blanket",
+      "minimum_coverage_bp": 0,
+      "planned": 440,
+      "requested": 615,
+      "snapshot_id": "799e9a398f8326bf19c3594715cdeb59ee9316b3abac1565baf760e0b13f2fa7",
+      "trip_count": 15,
+      "unit_metres": 2583050,
+      "unmet_units": 125,
+      "unreachable_demand_ids": []
+    },
+    "optimized": {
+      "committed": 40,
+      "confirmed": 10,
+      "distance_m": 104069,
+      "held_demand_ids": [],
+      "high_priority_coverage": 0.7818181818181819,
+      "high_priority_planned": 129,
+      "high_priority_requested": 165,
+      "item": "blanket",
+      "minimum_coverage_bp": 7800,
+      "planned": 440,
+      "requested": 615,
+      "snapshot_id": "799e9a398f8326bf19c3594715cdeb59ee9316b3abac1565baf760e0b13f2fa7",
+      "trip_count": 15,
+      "unit_metres": 3001348,
+      "unmet_units": 125,
+      "unreachable_demand_ids": []
+    }
+  },
+  "disclaimer": "SIMULATED DATA • Fictional locations and counts. Planning only. No validated medical or emergency use.",
+  "input_sha256": "a96dec3151db054a9005597e728ab8c2c0e54d6cde95270fdf09872b21941c2b",
+  "item": "blanket",
+  "locked_tasks": [
+    {
+      "collected": false,
+      "committed": 10,
+      "demand_id": "S04-blanket",
+      "item": "blanket",
+      "origin_id": "O3",
+      "owner_id": "V03",
+      "parent_id": null,
+      "quantity": 10,
+      "request_revision": 1,
+      "shelter_id": "S04",
+      "status": "CLAIMED",
+      "task_id": "469cfdb6e92941689483fa8c5ef3a478",
+      "version": 2
+    },
+    {
+      "collected": true,
+      "committed": 0,
+      "demand_id": "S03-blanket",
+      "item": "blanket",
+      "origin_id": "O2",
+      "owner_id": "V02",
+      "parent_id": null,
+      "quantity": 10,
+      "request_revision": 1,
+      "shelter_id": "S03",
+      "status": "DELIVERED",
+      "task_id": "e86c7dce27e8479fb7a41e120173481f",
+      "version": 4
+    },
+    {
+      "collected": false,
+      "committed": 10,
+      "demand_id": "S08-blanket",
+      "item": "blanket",
+      "origin_id": "O3",
+      "owner_id": null,
+      "parent_id": null,
+      "quantity": 10,
+      "request_revision": 1,
+      "shelter_id": "S08",
+      "status": "OPEN",
+      "task_id": "ee782bf272cb499bbbc1ffc8ee348e89",
+      "version": 1
+    }
+  ],
+  "reopened": [],
+  "sequence": 24,
+  "shelters": [
+    {
+      "committed": 20,
+      "confirmed": 0,
+      "delta_units": 0,
+      "demand_id": "B01",
+      "fcfs_gap": 0,
+      "fcfs_proposed": 0,
+      "fcfs_reasons": [],
+      "optimized_gap": 0,
+      "optimized_proposed": 0,
+      "optimized_reasons": [],
+      "priority": 53.25,
+      "priority_status": "REPLAY",
+      "requested": 20,
+      "shelter_id": "S01"
+    },
+    {
+      "committed": 0,
+      "confirmed": 0,
+      "delta_units": 13,
+      "demand_id": "B02",
+      "fcfs_gap": 25,
+      "fcfs_proposed": 30,
+      "fcfs_reasons": [
+        "stock"
+      ],
+      "optimized_gap": 12,
+      "optimized_proposed": 43,
+      "optimized_reasons": [
+        "stock"
+      ],
+      "priority": 70.66666666666667,
+      "priority_status": "REPLAY",
+      "requested": 55,
+      "shelter_id": "S02"
+    },
+    {
+      "committed": 0,
+      "confirmed": 10,
+      "delta_units": -14,
+      "demand_id": "B03",
+      "fcfs_gap": 0,
+      "fcfs_proposed": 65,
+      "fcfs_reasons": [],
+      "optimized_gap": 14,
+      "optimized_proposed": 51,
+      "optimized_reasons": [
+        "stock"
+      ],
+      "priority": 65.41666666666667,
+      "priority_status": "REPLAY",
+      "requested": 75,
+      "shelter_id": "S03"
+    },
+    {
+      "committed": 10,
+      "confirmed": 0,
+      "delta_units": -14,
+      "demand_id": "B04",
+      "fcfs_gap": 0,
+      "fcfs_proposed": 55,
+      "fcfs_reasons": [],
+      "optimized_gap": 14,
+      "optimized_proposed": 41,
+      "optimized_reasons": [
+        "stock"
+      ],
+      "priority": 62.041666666666664,
+      "priority_status": "REPLAY",
+      "requested": 65,
+      "shelter_id": "S04"
+    },
+    {
+      "committed": 0,
+      "confirmed": 0,
+      "delta_units": -11,
+      "demand_id": "B05",
+      "fcfs_gap": 0,
+      "fcfs_proposed": 50,
+      "fcfs_reasons": [],
+      "optimized_gap": 11,
+      "optimized_proposed": 39,
+      "optimized_reasons": [
+        "stock"
+      ],
+      "priority": 75.0,
+      "priority_status": "REPLAY",
+      "requested": 50,
+      "shelter_id": "S05"
+    },
+    {
+      "committed": 0,
+      "confirmed": 0,
+      "delta_units": -15,
+      "demand_id": "B06",
+      "fcfs_gap": 0,
+      "fcfs_proposed": 70,
+      "fcfs_reasons": [],
+      "optimized_gap": 15,
+      "optimized_proposed": 55,
+      "optimized_reasons": [
+        "stock"
+      ],
+      "priority": 55.625,
+      "priority_status": "REPLAY",
+      "requested": 70,
+      "shelter_id": "S06"
+    },
+    {
+      "committed": 0,
+      "confirmed": 0,
+      "delta_units": -18,
+      "demand_id": "B07",
+      "fcfs_gap": 0,
+      "fcfs_proposed": 85,
+      "fcfs_reasons": [],
+      "optimized_gap": 18,
+      "optimized_proposed": 67,
+      "optimized_reasons": [
+        "stock"
+      ],
+      "priority": 66.29166666666667,
+      "priority_status": "REPLAY",
+      "requested": 85,
+      "shelter_id": "S07"
+    },
+    {
+      "committed": 10,
+      "confirmed": 0,
+      "delta_units": -3,
+      "demand_id": "B08",
+      "fcfs_gap": 5,
+      "fcfs_proposed": 25,
+      "fcfs_reasons": [
+        "stock"
+      ],
+      "optimized_gap": 8,
+      "optimized_proposed": 22,
+      "optimized_reasons": [
+        "stock"
+      ],
+      "priority": 57.458333333333336,
+      "priority_status": "REPLAY",
+      "requested": 40,
+      "shelter_id": "S08"
+    },
+    {
+      "committed": 0,
+      "confirmed": 0,
+      "delta_units": -13,
+      "demand_id": "B09",
+      "fcfs_gap": 0,
+      "fcfs_proposed": 60,
+      "fcfs_reasons": [],
+      "optimized_gap": 13,
+      "optimized_proposed": 47,
+      "optimized_reasons": [
+        "stock"
+      ],
+      "priority": 72.875,
+      "priority_status": "REPLAY",
+      "requested": 60,
+      "shelter_id": "S09"
+    },
+    {
+      "committed": 0,
+      "confirmed": 0,
+      "delta_units": 75,
+      "demand_id": "B10",
+      "fcfs_gap": 95,
+      "fcfs_proposed": 0,
+      "fcfs_reasons": [
+        "stock"
+      ],
+      "optimized_gap": 20,
+      "optimized_proposed": 75,
+      "optimized_reasons": [
+        "stock"
+      ],
+      "priority": 66.5,
+      "priority_status": "REPLAY",
+      "requested": 95,
+      "shelter_id": "S10"
+    }
+  ],
+  "simulated": true,
+  "snapshot_id": "799e9a398f8326bf19c3594715cdeb59ee9316b3abac1565baf760e0b13f2fa7",
+  "source": "SIMULATED REPLAY",
+  "voided": []
+}

@@ -75,6 +75,16 @@ class DynamoRepository:
             raise ValueError("Item too large")
         return {"Put":put}
 
+    def prepare(self,request_id,tx,commit):
+        """Prepare the same version-fenced writes for single or multi-item approvals."""
+        seq=tx.sequence
+        receipt=receipt_for(commit)
+        actions=[self._put("META",{"version":seq+1},seq),
+                 self._put("EVENT#"+request_id,{"event":commit.event,"receipt":receipt}),
+                 self._put("IDEM#"+request_id,receipt,ttl=int(time.time())+self.ttl_seconds)]
+        actions.extend(self._put("ROW#"+k,row,row["version"]-1) for k,row in tx.pending.items())
+        return receipt,actions
+
     def transaction(self,request_id,operation):
         for attempt in range(12):
             previous=self.receipt(request_id)
@@ -87,11 +97,7 @@ class DynamoRepository:
                 return previous
             tx=Transaction(rows,seq)
             commit=operation(tx)
-            receipt=receipt_for(commit)
-            actions=[self._put("META",{"version":seq+1},seq),
-                     self._put("EVENT#"+request_id,{"event":commit.event,"receipt":receipt}),
-                     self._put("IDEM#"+request_id,receipt,ttl=int(time.time())+self.ttl_seconds)]
-            actions.extend(self._put("ROW#"+k,row,row["version"]-1) for k,row in tx.pending.items())
+            receipt,actions=self.prepare(request_id,tx,commit)
             if len(actions)>100 or len(json.dumps(actions).encode())>4*1024*1024:
                 raise ValueError("Transaction exceeds DynamoDB limits")
             try:

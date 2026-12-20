@@ -9,3 +9,12 @@
 !data/**
 !requirements.txt
 **/__pycache__
+!scripts/
+!scripts/seed_demo.py
+!frontend/
+!frontend/out/
+!frontend/out/**
+!WinterShield-Preview.html
+!infra/cloud.lock
+!infra/Dockerfile.aws
+**/__pycache__

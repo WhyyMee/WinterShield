@@ -1,0 +1,18 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> wintershield@0.4.0 test:components
+> node --test tests/components.cjs
+
+You have Reduced Motion enabled on your device. Animations may not appear as expected.. For more information and steps for solving, visit https://motion.dev/troubleshooting/reduced-motion-disabled
+✔ counter reflects whole units, zero and decimals with reduced motion (7.257125ms)
+✔ pipeline conserves 50 units on every handoff and return (14.872292ms)
+✔ walkthrough keeps ten in transit until origin receipt (13.326125ms)
+✔ frozen adapter handles an isolated race, pickup and demand reduction (101.664292ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 867.904

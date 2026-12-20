@@ -1,0 +1,11 @@
+version: 0.2
+phases:
+  pre_build:
+    commands:
+      - aws ecr get-login-password --region "$AWS_DEFAULT_REGION" | docker login --username AWS --password-stdin "${REPOSITORY%%/*}"
+  build:
+    commands:
+      - docker buildx build --platform linux/amd64 --provenance=false --load -t "$REPOSITORY:$RELEASE" -f infra/Dockerfile.aws .
+      - docker run --rm --entrypoint python "$REPOSITORY:$RELEASE" -c 'import ortools; from ortools.sat.python import cp_model as cp; m=cp.CpModel(); x=m.new_int_var(0,5,"x"); m.add(2*x<=7); m.maximize(x); s=cp.CpSolver(); s.parameters.num_workers=1; assert s.solve(m)==cp.OPTIMAL and s.value(x)==3; print("OR-Tools",ortools.__version__,"OPTIMAL",s.value(x))'
+      - docker image inspect "$REPOSITORY:$RELEASE" --format 'Image size {{.Size}} bytes'
+      - docker push "$REPOSITORY:$RELEASE"

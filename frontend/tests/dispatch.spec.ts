@@ -239,7 +239,7 @@ for (const view of [
   });
 
 test("map pins, dashed proposals and drawer with deterministic tiles",async({page:p})=>{
- await p.route("**/tile.openstreetmap.org/**",r=>r.fulfill({contentType:"image/svg+xml",body:'<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256"><rect width="256" height="256" fill="#dfecf8"/></svg>'}))
+ await p.route("**/tile.openstreetmap.org/**",r=>r.fulfill({headers:{"access-control-allow-origin":"*"},contentType:"image/svg+xml",body:'<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256"><rect width="256" height="256" fill="#dfecf8"/></svg>'}))
  await start(p);await screen(p,"Map")
  await expect(p.locator(".mapPin")).toHaveCount(10)
  await expect(p.locator(".depot")).toHaveCount(3)

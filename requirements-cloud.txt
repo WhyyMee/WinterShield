@@ -1,0 +1,10 @@
+# Python 3.12. Lambda runtime dependency pins. Test tooling stays outside the image.
+fastapi==0.162.2
+pydantic==2.14.3
+httpx==0.28.1
+PyJWT[crypto]==2.15.1
+boto3==1.45.5
+mangum==0.22.0
+ortools==9.15.6755
+numpy==2.2.6
+pandas==2.3.3

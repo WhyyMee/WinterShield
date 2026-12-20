@@ -1,0 +1,325 @@
+{
+  "as_of": "2026-12-18T18:00:00+05:30",
+  "held": [],
+  "item": "jacket",
+  "kind": "PROPOSED",
+  "method": "CP-SAT",
+  "metrics": {
+    "committed": 28,
+    "confirmed": 10,
+    "distance_m": 88164,
+    "held_demand_ids": [],
+    "high_priority_coverage": 0.9090909090909091,
+    "high_priority_planned": 20,
+    "high_priority_requested": 22,
+    "item": "jacket",
+    "planned": 132,
+    "requested": 202,
+    "snapshot_id": "3daf90a0fc65e03e11ec1ce03a21f097db92a72c75e1a68452632cfa6acb0dd2",
+    "trip_count": 10,
+    "unmet_units": 32,
+    "unreachable_demand_ids": []
+  },
+  "needs": [
+    {
+      "committed": 8,
+      "constraints": [],
+      "delivered": 0,
+      "demand_id": "J01",
+      "item": "jacket",
+      "proposed": 0,
+      "remaining": 0,
+      "reported_at": "2026-12-18T18:00:00+05:30",
+      "requested": 8,
+      "shelter_id": "S01",
+      "zone_id": "Z01"
+    },
+    {
+      "committed": 0,
+      "constraints": [
+        "stock"
+      ],
+      "delivered": 0,
+      "demand_id": "J02",
+      "item": "jacket",
+      "proposed": 16,
+      "remaining": 4,
+      "reported_at": "2026-12-17T20:00:00+05:30",
+      "requested": 20,
+      "shelter_id": "S02",
+      "zone_id": "Z02"
+    },
+    {
+      "committed": 0,
+      "constraints": [
+        "stock"
+      ],
+      "delivered": 10,
+      "demand_id": "J03",
+      "item": "jacket",
+      "proposed": 16,
+      "remaining": 4,
+      "reported_at": "2026-12-18T15:00:00+05:30",
+      "requested": 30,
+      "shelter_id": "S03",
+      "zone_id": "Z03"
+    },
+    {
+      "committed": 10,
+      "constraints": [
+        "stock"
+      ],
+      "delivered": 0,
+      "demand_id": "J04",
+      "item": "jacket",
+      "proposed": 0,
+      "remaining": 2,
+      "reported_at": "2026-12-17T15:00:00+05:30",
+      "requested": 12,
+      "shelter_id": "S04",
+      "zone_id": "Z04"
+    },
+    {
+      "committed": 0,
+      "constraints": [
+        "stock"
+      ],
+      "delivered": 0,
+      "demand_id": "J05",
+      "item": "jacket",
+      "proposed": 13,
+      "remaining": 3,
+      "reported_at": "2026-12-18T11:00:00+05:30",
+      "requested": 16,
+      "shelter_id": "S05",
+      "zone_id": "Z05"
+    },
+    {
+      "committed": 0,
+      "constraints": [
+        "stock"
+      ],
+      "delivered": 0,
+      "demand_id": "J06",
+      "item": "jacket",
+      "proposed": 8,
+      "remaining": 2,
+      "reported_at": "2026-12-17T06:00:00+05:30",
+      "requested": 10,
+      "shelter_id": "S06",
+      "zone_id": "Z06"
+    },
+    {
+      "committed": 0,
+      "constraints": [
+        "stock"
+      ],
+      "delivered": 0,
+      "demand_id": "J07",
+      "item": "jacket",
+      "proposed": 34,
+      "remaining": 8,
+      "reported_at": "2026-12-17T01:00:00+05:30",
+      "requested": 42,
+      "shelter_id": "S07",
+      "zone_id": "Z07"
+    },
+    {
+      "committed": 10,
+      "constraints": [
+        "stock"
+      ],
+      "delivered": 0,
+      "demand_id": "J08",
+      "item": "jacket",
+      "proposed": 10,
+      "remaining": 4,
+      "reported_at": "2026-12-16T18:00:00+05:30",
+      "requested": 24,
+      "shelter_id": "S08",
+      "zone_id": "Z08"
+    },
+    {
+      "committed": 0,
+      "constraints": [
+        "stock"
+      ],
+      "delivered": 0,
+      "demand_id": "J09",
+      "item": "jacket",
+      "proposed": 15,
+      "remaining": 3,
+      "reported_at": "2026-12-18T16:00:00+05:30",
+      "requested": 18,
+      "shelter_id": "S09",
+      "zone_id": "Z09"
+    },
+    {
+      "committed": 0,
+      "constraints": [
+        "stock"
+      ],
+      "delivered": 0,
+      "demand_id": "J10",
+      "item": "jacket",
+      "proposed": 20,
+      "remaining": 2,
+      "reported_at": "2026-12-16T20:00:00+05:30",
+      "requested": 22,
+      "shelter_id": "S10",
+      "zone_id": "Z10"
+    }
+  ],
+  "remaining_capacity": {
+    "V01": 10,
+    "V02": 5,
+    "V03": 0,
+    "V04": 50,
+    "V05": 45,
+    "V06": 0,
+    "V07": 50,
+    "V08": 10,
+    "V09": 50,
+    "V10": 5,
+    "V11": 45,
+    "V12": 50,
+    "V13": 45,
+    "V14": 40,
+    "V15": 50
+  },
+  "remaining_stock": {
+    "O1": 0,
+    "O2": 0,
+    "O3": 0
+  },
+  "retry": false,
+  "simulated": true,
+  "snapshot_id": "3daf90a0fc65e03e11ec1ce03a21f097db92a72c75e1a68452632cfa6acb0dd2",
+  "source": "SIMULATED REPLAY",
+  "stages": [
+    {
+      "name": "minimum_coverage_bp",
+      "status": "OPTIMAL",
+      "value": 8000
+    },
+    {
+      "name": "priority_hundredths_units",
+      "status": "OPTIMAL",
+      "value": 874099
+    },
+    {
+      "name": "unit_metres",
+      "status": "OPTIMAL",
+      "value": 1017554
+    },
+    {
+      "name": "rank_units",
+      "status": "OPTIMAL",
+      "value": 1801
+    }
+  ],
+  "status": "OPTIMAL",
+  "trips": [
+    {
+      "demand_id": "J02",
+      "distance_m": 12083,
+      "item": "jacket",
+      "origin_id": "O1",
+      "quantity": 16,
+      "reason": "Proposed under coverage, priority, unit-distance and ID objectives",
+      "shelter_id": "S02",
+      "volunteer_id": "V10"
+    },
+    {
+      "demand_id": "J03",
+      "distance_m": 6150,
+      "item": "jacket",
+      "origin_id": "O1",
+      "quantity": 16,
+      "reason": "Proposed under coverage, priority, unit-distance and ID objectives",
+      "shelter_id": "S03",
+      "volunteer_id": "V01"
+    },
+    {
+      "demand_id": "J07",
+      "distance_m": 13942,
+      "item": "jacket",
+      "origin_id": "O1",
+      "quantity": 9,
+      "reason": "Proposed under coverage, priority, unit-distance and ID objectives",
+      "shelter_id": "S07",
+      "volunteer_id": "V10"
+    },
+    {
+      "demand_id": "J06",
+      "distance_m": 8213,
+      "item": "jacket",
+      "origin_id": "O1",
+      "quantity": 6,
+      "reason": "Proposed under coverage, priority, unit-distance and ID objectives",
+      "shelter_id": "S06",
+      "volunteer_id": "V01"
+    },
+    {
+      "demand_id": "J07",
+      "distance_m": 2885,
+      "item": "jacket",
+      "origin_id": "O2",
+      "quantity": 25,
+      "reason": "Proposed under coverage, priority, unit-distance and ID objectives",
+      "shelter_id": "S07",
+      "volunteer_id": "V02"
+    },
+    {
+      "demand_id": "J10",
+      "distance_m": 6587,
+      "item": "jacket",
+      "origin_id": "O2",
+      "quantity": 20,
+      "reason": "Proposed under coverage, priority, unit-distance and ID objectives",
+      "shelter_id": "S10",
+      "volunteer_id": "V08"
+    },
+    {
+      "demand_id": "J09",
+      "distance_m": 5507,
+      "item": "jacket",
+      "origin_id": "O3",
+      "quantity": 15,
+      "reason": "Proposed under coverage, priority, unit-distance and ID objectives",
+      "shelter_id": "S09",
+      "volunteer_id": "V06"
+    },
+    {
+      "demand_id": "J05",
+      "distance_m": 14290,
+      "item": "jacket",
+      "origin_id": "O3",
+      "quantity": 13,
+      "reason": "Proposed under coverage, priority, unit-distance and ID objectives",
+      "shelter_id": "S05",
+      "volunteer_id": "V06"
+    },
+    {
+      "demand_id": "J08",
+      "distance_m": 5227,
+      "item": "jacket",
+      "origin_id": "O3",
+      "quantity": 10,
+      "reason": "Proposed under coverage, priority, unit-distance and ID objectives",
+      "shelter_id": "S08",
+      "volunteer_id": "V03"
+    },
+    {
+      "demand_id": "J06",
+      "distance_m": 13280,
+      "item": "jacket",
+      "origin_id": "O3",
+      "quantity": 2,
+      "reason": "Proposed under coverage, priority, unit-distance and ID objectives",
+      "shelter_id": "S06",
+      "volunteer_id": "V06"
+    }
+  ],
+  "unreachable": []
+}
