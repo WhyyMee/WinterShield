@@ -1,0 +1,8 @@
+Local Moto simulation. Individual SDK calls are serialized.
+{"phase": "write", "isolated": true, "available": 501, "ortools": "9.15.6755", "ok": true, "sequence": 2, "problems": []}
+blanket stock 500
+jacket stock 180
+{"phase": "read", "isolated": true, "available": 501, "ortools": "9.15.6755", "ok": true, "sequence": 2, "problems": []}
+blanket stock 500
+jacket stock 180
+Cold start and contested claim [200, 409] {'ok': True, 'sequence': 4, 'problems': []}

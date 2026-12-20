@@ -119,7 +119,15 @@ export function Pipeline({ values }: { values: number[] }) {
       {values.map((n, i) => {
         const Icon = icons[i];
         return (
-          <div className={"bucket b" + i} key={i}>
+          <div
+            className={"bucket b" + i}
+            key={i}
+            style={
+              {
+                "--digits": Math.max(3, String(n).length),
+              } as React.CSSProperties
+            }
+          >
             <div className="row">
               <span className="orb">
                 <Icon size={19} />

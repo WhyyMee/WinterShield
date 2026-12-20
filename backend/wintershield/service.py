@@ -257,6 +257,28 @@ def apply(rows,actor,action,c,sequence):
     return task_action(rows,actor,c,action.split("/")[1])
 
 
+def stage_command(tx, actor, action, c, signature):
+    """Validate and stage one domain command for an authorized transaction."""
+    authorize(actor, COMMANDS[action][0])
+    before=tx.view()
+    rows=deepcopy(before)
+    target,quantity=apply(rows,actor,action,c,tx.sequence)
+    tasks=group(rows,"T")
+    for demand in group(rows,"D"):
+        demand["committed"]=sum(t["committed"] for t in tasks if t["demand_id"]==demand["demand_id"])
+    for k,row in rows.items():
+        if row!=before.get(k) or k==target:
+            tx.put(k,row,before.get(k,{}).get("version",0))
+    verify(tx.view())
+    changed=tx.pending
+    seq=tx.sequence+1
+    new=changed[target]["version"]
+    entry=Entry(actor=actor.user_id,role=actor.role,timestamp=datetime.now(timezone.utc),
+        reason=c.reason,quantity=quantity,prior_version=new-1,new_version=new,request_id=c.request_id,
+        task_id=getattr(c,"task_id",None),sequence=seq,action=action,target=target,changes=changed)
+    response=Result(request_id=c.request_id,sequence=seq,tasks=group(changed,"T"),
+        stock=group(changed,"S"),requests=group(changed,"D"),plans=group(changed,"P"))
+    return Commit(entry.model_dump(mode="json"),response.model_dump(mode="json"),signature)
 class Service:
     def __init__(self,repository:Repository):
         self.repo=repository
@@ -272,25 +294,7 @@ class Service:
         signature=digest([actor.model_dump(),action,c.model_dump(mode="json")])
 
         def operation(tx):
-            before=tx.view()
-            rows=deepcopy(before)
-            target,quantity=apply(rows,actor,action,c,tx.sequence)
-            tasks=group(rows,"T")
-            for demand in group(rows,"D"):
-                demand["committed"]=sum(t["committed"] for t in tasks if t["demand_id"]==demand["demand_id"])
-            for k,row in rows.items():
-                if row!=before.get(k) or k==target:
-                    tx.put(k,row,before.get(k,{}).get("version",0))
-            verify(tx.view())
-            changed=tx.pending
-            seq=tx.sequence+1
-            new=changed[target]["version"]
-            entry=Entry(actor=actor.user_id,role=actor.role,timestamp=datetime.now(timezone.utc),
-                reason=c.reason,quantity=quantity,prior_version=new-1,new_version=new,request_id=c.request_id,
-                task_id=getattr(c,"task_id",None),sequence=seq,action=action,target=target,changes=changed)
-            response=Result(request_id=c.request_id,sequence=seq,tasks=group(changed,"T"),
-                stock=group(changed,"S"),requests=group(changed,"D"),plans=group(changed,"P"))
-            return Commit(entry.model_dump(mode="json"),response.model_dump(mode="json"),signature)
+            return stage_command(tx, actor, action, c, signature)
 
         try:
             receipt=self.repo.transaction(rid,operation)

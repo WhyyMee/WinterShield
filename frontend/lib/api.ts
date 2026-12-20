@@ -23,7 +23,11 @@ export const disclaimer =
   "Planning aid only. Not validated for medical or emergency use. All shelters, volunteers and demand are simulated.";
 export const replay = "SIMULATED REPLAY, 18 Dec 2026";
 export type Item = "blanket" | "jacket";
-export type Role = "dispatcher" | "V01" | "V04";
+export type Role = "dispatcher" | `V${string}`;
+export function cloudActor() {
+  if (typeof document === "undefined") return null;
+  return document.querySelector<HTMLMetaElement>('meta[name="ws-actor"]')?.content as Role | undefined;
+}
 export const people: Record<Role, string> = {
   dispatcher: "Coordinator",
   V01: "Volunteer 1 · V01",
@@ -123,14 +127,20 @@ export function api(s: Session, who: Role = "dispatcher", auth: Auth = local) {
       method,
       headers: {
         "Content-Type": "application/json",
-        Authorization: "Bearer " + (await auth.token(who)),
-        "X-Demo-Run": s.run,
-        "X-Demo-Item": s.item,
-        "X-Demo-Weather": s.weather ? "open" : "replay",
+        ...(cloudActor() ? { "X-WS-Item": s.item } : {
+          Authorization: "Bearer " + (await auth.token(who)),
+          "X-Demo-Run": s.run,
+          "X-Demo-Item": s.item,
+          "X-Demo-Weather": s.weather ? "open" : "replay",
+        }),
       },
       body: body ? JSON.stringify(body) : undefined,
       cache: "no-store",
     });
+    if (res.status === 401 && cloudActor()) {
+      window.location.replace("/");
+      throw Error("Session expired. Sign in again.");
+    }
     const value = await res.json();
     if (!res.ok)
       throw new Conflict(

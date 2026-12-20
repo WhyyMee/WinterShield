@@ -1,3 +1,4 @@
+import { CloudForecast } from "./cloud-ledger";
 import { useState } from "react";
 import {
   Boxes,
@@ -181,7 +182,7 @@ function Edits({ w, donate }: { w: Work; donate: boolean }) {
 const factors = ["cold", "vulnerability", "unmet", "wind", "waiting"];
 function Zones({ w }: { w: Work }) {
   return (
-    <section className="panel zones stack">
+    <section className="panel zones stack" id="priorities" tabIndex={-1}>
       <h2>
         <ListOrdered />
         Zone priority
@@ -253,7 +254,7 @@ export function Dashboard({ w }: { w: Work }) {
   return (
     <div className="dashboard">
       <div className="stack self-start">
-        <section className="panel stack">
+        <section className="panel stack" id="inventory" tabIndex={-1}>
           <div className="row spread">
             <h2>
               <Boxes />
@@ -299,7 +300,12 @@ export function Dashboard({ w }: { w: Work }) {
                   : check.problems.join(", ")}
             </div>
           )}
-          <div className="scroll" tabIndex={0}>
+          <div
+            className="scroll inventory-table"
+            tabIndex={0}
+            role="region"
+            aria-label="Stock by collection point"
+          >
             <table>
               <caption>Collection points</caption>
               <thead>
@@ -325,17 +331,29 @@ export function Dashboard({ w }: { w: Work }) {
                       )}{" "}
                       <small>{x.origin_id}</small>
                     </th>
-                    <td>{x.available}</td>
-                    <td>{x.reserved}</td>
-                    <td>{x.in_transit}</td>
-                    <td className="warm">{x.delivered}</td>
+                    <td>
+                      <span aria-hidden>Available</span>
+                      {x.available}
+                    </td>
+                    <td>
+                      <span aria-hidden>Reserved</span>
+                      {x.reserved}
+                    </td>
+                    <td>
+                      <span aria-hidden>In transit</span>
+                      {x.in_transit}
+                    </td>
+                    <td className="warm">
+                      <span aria-hidden>Delivered</span>
+                      {x.delivered}
+                    </td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
         </section>
-        <section className="panel stack">
+        <section className="panel stack" id="demand" tabIndex={-1}>
           <div className="row spread">
             <h2>
               <Building2 />
@@ -456,7 +474,9 @@ export function Held({ w }: { w: Work }) {
         {held.length} held zones · Missing scores are excluded from automatic
         planning.
       </p>
-      {live ? (
+      {w.cloud ? (
+        <CloudForecast w={w} />
+      ) : live ? (
         <div className="row">
           <Button onClick={() => w.reset(true)}>New run with Open-Meteo</Button>
           <Button variant="outline" onClick={() => w.reset(false)}>

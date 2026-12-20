@@ -1,6 +1,6 @@
 # WinterShield on Ubuntu
 
-This bundle adds local setup scripts to the WinterShield design review project. The application code, dependencies, scenarios, solver and previous test results are unchanged.
+This edition includes the Journeys interface, prebuilt LIVE and MOCK clients and local setup scripts. The scenarios and solver remain unchanged.
 
 ## First launch
 
@@ -9,8 +9,8 @@ Use a regular Ubuntu account with sudo access and an internet connection. Ubuntu
     cd ~/Downloads
     sudo apt update
     sudo apt install -y unzip
-    unzip WinterShield-Ubuntu.zip
-    cd WinterShield-Ubuntu
+    unzip WinterShield-AWS.zip
+    cd WinterShield-AWS
     bash setup-ubuntu.sh
     bash start-ubuntu.sh
 
@@ -27,7 +27,7 @@ If you only want the included compiled demo, you can skip frontend development t
 
 ## Every later launch
 
-    cd ~/Downloads/WinterShield-Ubuntu
+    cd ~/Downloads/WinterShield-AWS
     bash start-ubuntu.sh
 
 Open the URLs printed in your terminal. The dashboard is at / and the design reference is at /design. The launcher binds only to 127.0.0.1. It tries 8000, then 8001, then an OS-assigned port. For a virtual machine, open the URLs in its Ubuntu browser. Press Ctrl+C to stop. The demo ledger resets on server restart. All data is simulated.
@@ -36,7 +36,7 @@ Open the URLs printed in your terminal. The dashboard is at / and the design ref
 
 In a second Bash terminal, activate the local tools. Substitute the port printed by the running server if needed.
 
-    cd ~/Downloads/WinterShield-Ubuntu
+    cd ~/Downloads/WinterShield-AWS
     source activate-ubuntu.sh
     python --version
     node --version

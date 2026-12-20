@@ -7,7 +7,8 @@ export default defineConfig({
   reporter: "list",
   use: {
     baseURL: process.env.UI_URL || "http://127.0.0.1:8000",
-    channel: process.env.CHROME_CHANNEL || "chrome",
+    channel: process.env.CHROME_BIN ? undefined : process.env.CHROME_CHANNEL || "chrome",
+    launchOptions: { executablePath: process.env.CHROME_BIN },
     screenshot: "only-on-failure",
     trace: "retain-on-failure",
     contextOptions: { reducedMotion: "reduce" },

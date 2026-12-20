@@ -1,0 +1,881 @@
+{
+  "components": {
+    "schemas": {
+      "Acknowledgement": {
+        "additionalProperties": false,
+        "properties": {
+          "reference": {
+            "title": "Reference",
+            "type": "string"
+          }
+        },
+        "required": [
+          "reference"
+        ],
+        "title": "Acknowledgement",
+        "type": "object"
+      },
+      "Decision": {
+        "additionalProperties": false,
+        "properties": {
+          "decision": {
+            "enum": [
+              "accept",
+              "reject"
+            ],
+            "title": "Decision",
+            "type": "string"
+          },
+          "demand_versions": {
+            "additionalProperties": {
+              "exclusiveMinimum": 0.0,
+              "type": "integer"
+            },
+            "propertyNames": {
+              "enum": [
+                "blanket",
+                "jacket"
+              ]
+            },
+            "title": "Demand Versions",
+            "type": "object"
+          },
+          "expected_version": {
+            "exclusiveMinimum": 0.0,
+            "title": "Expected Version",
+            "type": "integer"
+          },
+          "notification_id": {
+            "format": "uuid4",
+            "title": "Notification Id",
+            "type": "string"
+          },
+          "request_id": {
+            "format": "uuid4",
+            "title": "Request Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "request_id",
+          "notification_id",
+          "expected_version",
+          "decision",
+          "demand_versions"
+        ],
+        "title": "Decision",
+        "type": "object"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "title": "Detail",
+            "type": "array"
+          }
+        },
+        "title": "HTTPValidationError",
+        "type": "object"
+      },
+      "Impact": {
+        "additionalProperties": false,
+        "properties": {
+          "additional": {
+            "title": "Additional",
+            "type": "integer"
+          },
+          "item": {
+            "enum": [
+              "blanket",
+              "jacket"
+            ],
+            "title": "Item",
+            "type": "string"
+          },
+          "outstanding": {
+            "title": "Outstanding",
+            "type": "integer"
+          },
+          "requested": {
+            "title": "Requested",
+            "type": "integer"
+          },
+          "reviewing": {
+            "title": "Reviewing",
+            "type": "integer"
+          },
+          "version": {
+            "title": "Version",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "item",
+          "version",
+          "requested",
+          "outstanding",
+          "additional",
+          "reviewing"
+        ],
+        "title": "Impact",
+        "type": "object"
+      },
+      "Inbox": {
+        "additionalProperties": false,
+        "properties": {
+          "pending": {
+            "items": {
+              "$ref": "#/components/schemas/Notice"
+            },
+            "title": "Pending",
+            "type": "array"
+          },
+          "queued": {
+            "title": "Queued",
+            "type": "integer"
+          },
+          "recent": {
+            "items": {
+              "$ref": "#/components/schemas/Notice"
+            },
+            "title": "Recent",
+            "type": "array"
+          },
+          "teams": {
+            "items": {
+              "$ref": "#/components/schemas/Team"
+            },
+            "title": "Teams",
+            "type": "array"
+          },
+          "viewer": {
+            "title": "Viewer",
+            "type": "string"
+          }
+        },
+        "required": [
+          "viewer",
+          "teams",
+          "queued",
+          "pending",
+          "recent"
+        ],
+        "title": "Inbox",
+        "type": "object"
+      },
+      "Notice": {
+        "additionalProperties": false,
+        "properties": {
+          "assigned_to": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Assigned To"
+          },
+          "blanket": {
+            "title": "Blanket",
+            "type": "integer"
+          },
+          "decided_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Decided At"
+          },
+          "distance_m": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Distance M"
+          },
+          "jacket": {
+            "title": "Jacket",
+            "type": "integer"
+          },
+          "notification_id": {
+            "title": "Notification Id",
+            "type": "string"
+          },
+          "organization": {
+            "title": "Organization",
+            "type": "string"
+          },
+          "shelter_id": {
+            "title": "Shelter Id",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "pending",
+              "accepted",
+              "rejected"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "submitted_at": {
+            "title": "Submitted At",
+            "type": "string"
+          },
+          "version": {
+            "title": "Version",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "notification_id",
+          "organization",
+          "shelter_id",
+          "blanket",
+          "jacket",
+          "submitted_at",
+          "status",
+          "version"
+        ],
+        "title": "Notice",
+        "type": "object"
+      },
+      "Outcome": {
+        "additionalProperties": false,
+        "properties": {
+          "changes": {
+            "items": {
+              "$ref": "#/components/schemas/Impact"
+            },
+            "title": "Changes",
+            "type": "array"
+          },
+          "notification_id": {
+            "title": "Notification Id",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "accepted",
+              "rejected"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "notification_id",
+          "status",
+          "changes"
+        ],
+        "title": "Outcome",
+        "type": "object"
+      },
+      "ReserveTrial": {
+        "additionalProperties": false,
+        "description": "Counterfactual only. No draft, stock mutation, or approval handle.",
+        "properties": {
+          "expected_version": {
+            "minimum": 0.0,
+            "title": "Expected Version",
+            "type": "integer"
+          },
+          "hold_back": {
+            "minimum": 0.0,
+            "title": "Hold Back",
+            "type": "integer"
+          },
+          "item": {
+            "enum": [
+              "blanket",
+              "jacket"
+            ],
+            "title": "Item",
+            "type": "string"
+          },
+          "origin_id": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+            "title": "Origin Id",
+            "type": "string"
+          },
+          "request_id": {
+            "format": "uuid4",
+            "title": "Request Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "request_id",
+          "expected_version",
+          "item",
+          "origin_id",
+          "hold_back"
+        ],
+        "title": "ReserveTrial",
+        "type": "object"
+      },
+      "Review": {
+        "additionalProperties": false,
+        "properties": {
+          "changes": {
+            "items": {
+              "$ref": "#/components/schemas/Impact"
+            },
+            "title": "Changes",
+            "type": "array"
+          },
+          "contact": {
+            "title": "Contact",
+            "type": "string"
+          },
+          "notice": {
+            "$ref": "#/components/schemas/Notice"
+          }
+        },
+        "required": [
+          "notice",
+          "contact",
+          "changes"
+        ],
+        "title": "Review",
+        "type": "object"
+      },
+      "Shift": {
+        "additionalProperties": false,
+        "properties": {
+          "available": {
+            "title": "Available",
+            "type": "boolean"
+          },
+          "expected_version": {
+            "minimum": 0.0,
+            "title": "Expected Version",
+            "type": "integer"
+          },
+          "request_id": {
+            "format": "uuid4",
+            "title": "Request Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "request_id",
+          "expected_version",
+          "available"
+        ],
+        "title": "Shift",
+        "type": "object"
+      },
+      "Submission": {
+        "additionalProperties": false,
+        "properties": {
+          "blanket": {
+            "maximum": 10000.0,
+            "minimum": 0.0,
+            "title": "Blanket",
+            "type": "integer"
+          },
+          "contact": {
+            "maxLength": 160,
+            "pattern": "^[^\\s@<>]+@[^\\s@<>.]+(?:\\.[^\\s@<>.]+)+$",
+            "title": "Contact",
+            "type": "string"
+          },
+          "expected_version": {
+            "minimum": 0.0,
+            "title": "Expected Version",
+            "type": "integer"
+          },
+          "jacket": {
+            "maximum": 10000.0,
+            "minimum": 0.0,
+            "title": "Jacket",
+            "type": "integer"
+          },
+          "organization": {
+            "maxLength": 100,
+            "minLength": 2,
+            "title": "Organization",
+            "type": "string"
+          },
+          "request_id": {
+            "format": "uuid4",
+            "title": "Request Id",
+            "type": "string"
+          },
+          "shelter_id": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+            "title": "Shelter Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "request_id",
+          "expected_version",
+          "organization",
+          "contact",
+          "shelter_id",
+          "blanket",
+          "jacket"
+        ],
+        "title": "Submission",
+        "type": "object"
+      },
+      "Team": {
+        "additionalProperties": false,
+        "properties": {
+          "area": {
+            "title": "Area",
+            "type": "string"
+          },
+          "available": {
+            "title": "Available",
+            "type": "boolean"
+          },
+          "lat": {
+            "title": "Lat",
+            "type": "number"
+          },
+          "lon": {
+            "title": "Lon",
+            "type": "number"
+          },
+          "shelters": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Shelters",
+            "type": "array"
+          },
+          "until": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Until"
+          },
+          "username": {
+            "title": "Username",
+            "type": "string"
+          },
+          "version": {
+            "title": "Version",
+            "type": "integer"
+          },
+          "volunteers": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Volunteers",
+            "type": "array"
+          }
+        },
+        "required": [
+          "username",
+          "area",
+          "shelters",
+          "volunteers",
+          "available",
+          "until",
+          "version",
+          "lat",
+          "lon"
+        ],
+        "title": "Team",
+        "type": "object"
+      },
+      "Trial": {
+        "additionalProperties": false,
+        "properties": {
+          "input_sha256": {
+            "title": "Input Sha256",
+            "type": "string"
+          },
+          "remaining_stock": {
+            "title": "Remaining Stock",
+            "type": "integer"
+          },
+          "shelters": {
+            "items": {
+              "$ref": "#/components/schemas/TrialRow"
+            },
+            "title": "Shelters",
+            "type": "array"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "version": {
+            "title": "Version",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "version",
+          "status",
+          "input_sha256",
+          "remaining_stock",
+          "shelters"
+        ],
+        "title": "Trial",
+        "type": "object"
+      },
+      "TrialRow": {
+        "additionalProperties": false,
+        "properties": {
+          "fcfs_proposed": {
+            "title": "Fcfs Proposed",
+            "type": "integer"
+          },
+          "optimized_gap": {
+            "title": "Optimized Gap",
+            "type": "integer"
+          },
+          "optimized_proposed": {
+            "title": "Optimized Proposed",
+            "type": "integer"
+          },
+          "priority": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Priority"
+          },
+          "priority_status": {
+            "title": "Priority Status",
+            "type": "string"
+          },
+          "shelter_id": {
+            "title": "Shelter Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "shelter_id",
+          "optimized_proposed",
+          "fcfs_proposed",
+          "optimized_gap",
+          "priority",
+          "priority_status"
+        ],
+        "title": "TrialRow",
+        "type": "object"
+      },
+      "ValidationError": {
+        "properties": {
+          "ctx": {
+            "title": "Context",
+            "type": "object"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "title": "Location",
+            "type": "array"
+          },
+          "msg": {
+            "title": "Message",
+            "type": "string"
+          },
+          "type": {
+            "title": "Error Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError",
+        "type": "object"
+      }
+    }
+  },
+  "info": {
+    "title": "WinterShield NGO intake",
+    "version": "1.0.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/v1/ngo-requests": {
+      "post": {
+        "operationId": "submit_v1_ngo_requests_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Submission"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Acknowledgement"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Submit",
+        "tags": [
+          "NGO requests"
+        ],
+        "x-roles": [
+          "public"
+        ]
+      }
+    },
+    "/v1/notifications": {
+      "get": {
+        "operationId": "inbox_v1_notifications_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Inbox"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Inbox",
+        "tags": [
+          "NGO requests"
+        ],
+        "x-roles": [
+          "coordinator"
+        ]
+      }
+    },
+    "/v1/notifications/decision": {
+      "post": {
+        "operationId": "decide_v1_notifications_decision_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Decision"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Outcome"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Decide",
+        "tags": [
+          "NGO requests"
+        ],
+        "x-roles": [
+          "coordinator"
+        ]
+      }
+    },
+    "/v1/notifications/duty": {
+      "post": {
+        "operationId": "update_duty_v1_notifications_duty_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Shift"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Team"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Update Duty",
+        "tags": [
+          "NGO requests"
+        ],
+        "x-roles": [
+          "coordinator"
+        ]
+      }
+    },
+    "/v1/notifications/{notification_id}": {
+      "get": {
+        "operationId": "review_v1_notifications__notification_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "notification_id",
+            "required": true,
+            "schema": {
+              "format": "uuid4",
+              "title": "Notification Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Review"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Review",
+        "tags": [
+          "NGO requests"
+        ],
+        "x-roles": [
+          "coordinator"
+        ]
+      }
+    },
+    "/v1/plans/scenario": {
+      "post": {
+        "operationId": "trial_v1_plans_scenario_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReserveTrial"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Trial"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Trial",
+        "tags": [
+          "NGO requests"
+        ],
+        "x-roles": [
+          "coordinator"
+        ]
+      }
+    }
+  }
+}

@@ -1,3 +1,4 @@
+import teams from "../../config/teams.json";
 import { useState } from "react";
 import {
   MapPin,
@@ -37,6 +38,8 @@ export function Volunteer({ a, s, t, who, refresh }: Props) {
     cap = fixtures[s.item].scenario.volunteers.find(
       (v) => v.volunteer_id === who,
     )!.capacity;
+  const team = teams.find((t) => t.volunteers.includes(who));
+  const home = (x: Load) => !!team?.shelters.includes(x.shelter_id);
   const active = t.tasks.find((x) => x.task_id === id);
   async function act(
     x: Load,
@@ -137,8 +140,19 @@ export function Volunteer({ a, s, t, who, refresh }: Props) {
     <div className="stack volunteer">
       <section className="panel row spread">
         <div>
-          <p>{people[who]}</p>
+          <p>{people[who] ?? "Volunteer · " + who}</p>
           <h1>My tasks</h1>
+          <p>
+            {team
+              ? team.area + " · " + team.username
+              : "Delhi · Citywide relief pool"}
+          </p>
+          {team && (
+            <p className="small">
+              Partner · {team.volunteers.find((v) => v !== who)} · Home shelters{" "}
+              {team.shelters.join(" and ")}
+            </p>
+          )}
           <p>
             {q} of {cap} carrying slots free
           </p>
@@ -174,7 +188,9 @@ export function Volunteer({ a, s, t, who, refresh }: Props) {
       )}
       {[...t.tasks]
         .sort(
-          (x, y) => Number(x.status === "OPEN") - Number(y.status === "OPEN"),
+          (x, y) =>
+            Number(x.status === "OPEN") - Number(y.status === "OPEN") ||
+            Number(home(y)) - Number(home(x)),
         )
         .map((x) => (
           <section key={x.task_id} className="panel stack">
@@ -183,6 +199,12 @@ export function Volunteer({ a, s, t, who, refresh }: Props) {
                 {x.quantity} {s.item}s
               </h2>
               <TaskStatus t={x} />
+              {home(x) && (
+                <span className="tag">
+                  <MapPin />
+                  Home area
+                </span>
+              )}
             </div>
             <p className="row">
               <PackageOpen />

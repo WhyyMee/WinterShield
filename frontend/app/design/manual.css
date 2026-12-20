@@ -1468,3 +1468,25 @@ body:has(.fieldbook) {
     opacity: 1;
   }
 }
+.fieldbook :is(h1, h2, h3, .fb-figure, .fb-qty) {
+  font-weight: 800;
+}
+.fieldbook .fb-cover h1 {
+  letter-spacing: -0.073em;
+}
+.fieldbook .fb-logo {
+  font-weight: 800;
+}
+.fieldbook .fb-switch,
+.fieldbook .fb-btn,
+.fieldbook .fb-controls select {
+  border-radius: 2px;
+}
+.fieldbook[data-shift="night"] .primary-btn {
+  background: var(--saffron);
+  color: var(--ink);
+}
+.fieldbook .fb-cap,
+.fieldbook .fb-stamp {
+  font-weight: 400;
+}

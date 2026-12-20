@@ -1,0 +1,9 @@
+.background-customizable {background-color: #0b2633;}
+.banner-customizable {padding: 21px 12px 21px 12px; background-color: #091f2a;}
+.logo-customizable {max-width: 92%; max-height: 74px;}
+.label-customizable {font-weight: 600; color: #0b2633;}
+.textDescription-customizable {display: block; padding-top: 14px; padding-bottom: 16px; font-size: 16px; color: #102e39;}
+.inputField-customizable {width: 100%; height: 46px; color: #091f2a; background-color: #fffaf3; border: 1px solid #72888d;}
+.inputField-customizable:focus {border-color: #a73c11; outline: 2px solid #a73c11;}
+.submitButton-customizable {font-size: 16px; font-weight: bold; margin: 22px 0px 12px 0px; width: 100%; height: 48px; color: #091f2a; background-color: #ff8a5b;}
+.submitButton-customizable:hover {color: #091f2a; background-color: #ffae76;}

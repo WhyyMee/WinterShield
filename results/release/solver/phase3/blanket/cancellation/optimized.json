@@ -1,0 +1,367 @@
+{
+  "as_of": "2026-12-18T18:00:00+05:30",
+  "held": [],
+  "item": "blanket",
+  "kind": "PROPOSED",
+  "method": "CP-SAT",
+  "metrics": {
+    "committed": 50,
+    "confirmed": 10,
+    "distance_m": 98171,
+    "held_demand_ids": [],
+    "high_priority_coverage": 0.7151515151515152,
+    "high_priority_planned": 118,
+    "high_priority_requested": 165,
+    "item": "blanket",
+    "planned": 440,
+    "requested": 700,
+    "snapshot_id": "f26f5fcf287b1430f941a687cc9f05b89dfa4de20643f676c9cba2b8f8968dad",
+    "trip_count": 14,
+    "unmet_units": 200,
+    "unreachable_demand_ids": []
+  },
+  "needs": [
+    {
+      "committed": 30,
+      "constraints": [
+        "stock"
+      ],
+      "delivered": 0,
+      "demand_id": "B01",
+      "item": "blanket",
+      "proposed": 44,
+      "remaining": 31,
+      "reported_at": "2026-12-17T00:00:00+05:30",
+      "requested": 105,
+      "shelter_id": "S01",
+      "zone_id": "Z01"
+    },
+    {
+      "committed": 0,
+      "constraints": [
+        "stock"
+      ],
+      "delivered": 0,
+      "demand_id": "B02",
+      "item": "blanket",
+      "proposed": 39,
+      "remaining": 16,
+      "reported_at": "2026-12-17T16:00:00+05:30",
+      "requested": 55,
+      "shelter_id": "S02",
+      "zone_id": "Z02"
+    },
+    {
+      "committed": 0,
+      "constraints": [
+        "stock"
+      ],
+      "delivered": 10,
+      "demand_id": "B03",
+      "item": "blanket",
+      "proposed": 46,
+      "remaining": 19,
+      "reported_at": "2026-12-16T20:00:00+05:30",
+      "requested": 75,
+      "shelter_id": "S03",
+      "zone_id": "Z03"
+    },
+    {
+      "committed": 10,
+      "constraints": [
+        "stock"
+      ],
+      "delivered": 0,
+      "demand_id": "B04",
+      "item": "blanket",
+      "proposed": 36,
+      "remaining": 19,
+      "reported_at": "2026-12-18T07:00:00+05:30",
+      "requested": 65,
+      "shelter_id": "S04",
+      "zone_id": "Z04"
+    },
+    {
+      "committed": 0,
+      "constraints": [
+        "stock"
+      ],
+      "delivered": 0,
+      "demand_id": "B05",
+      "item": "blanket",
+      "proposed": 36,
+      "remaining": 14,
+      "reported_at": "2026-12-16T18:00:00+05:30",
+      "requested": 50,
+      "shelter_id": "S05",
+      "zone_id": "Z05"
+    },
+    {
+      "committed": 0,
+      "constraints": [
+        "stock"
+      ],
+      "delivered": 0,
+      "demand_id": "B06",
+      "item": "blanket",
+      "proposed": 50,
+      "remaining": 20,
+      "reported_at": "2026-12-16T21:00:00+05:30",
+      "requested": 70,
+      "shelter_id": "S06",
+      "zone_id": "Z06"
+    },
+    {
+      "committed": 0,
+      "constraints": [
+        "stock"
+      ],
+      "delivered": 0,
+      "demand_id": "B07",
+      "item": "blanket",
+      "proposed": 60,
+      "remaining": 25,
+      "reported_at": "2026-12-17T01:00:00+05:30",
+      "requested": 85,
+      "shelter_id": "S07",
+      "zone_id": "Z07"
+    },
+    {
+      "committed": 10,
+      "constraints": [
+        "stock"
+      ],
+      "delivered": 0,
+      "demand_id": "B08",
+      "item": "blanket",
+      "proposed": 19,
+      "remaining": 11,
+      "reported_at": "2026-12-18T17:00:00+05:30",
+      "requested": 40,
+      "shelter_id": "S08",
+      "zone_id": "Z08"
+    },
+    {
+      "committed": 0,
+      "constraints": [
+        "stock"
+      ],
+      "delivered": 0,
+      "demand_id": "B09",
+      "item": "blanket",
+      "proposed": 43,
+      "remaining": 17,
+      "reported_at": "2026-12-17T15:00:00+05:30",
+      "requested": 60,
+      "shelter_id": "S09",
+      "zone_id": "Z09"
+    },
+    {
+      "committed": 0,
+      "constraints": [
+        "stock"
+      ],
+      "delivered": 0,
+      "demand_id": "B10",
+      "item": "blanket",
+      "proposed": 67,
+      "remaining": 28,
+      "reported_at": "2026-12-17T18:00:00+05:30",
+      "requested": 95,
+      "shelter_id": "S10",
+      "zone_id": "Z10"
+    }
+  ],
+  "remaining_capacity": {
+    "V01": 4,
+    "V02": 8,
+    "V03": 10,
+    "V04": 6,
+    "V05": 0,
+    "V06": 11,
+    "V07": 39,
+    "V08": 15,
+    "V09": 1,
+    "V10": 0,
+    "V11": 0,
+    "V12": 14,
+    "V13": 1,
+    "V14": 12,
+    "V15": 14
+  },
+  "remaining_stock": {
+    "O1": 0,
+    "O2": 0,
+    "O3": 0
+  },
+  "retry": false,
+  "simulated": true,
+  "snapshot_id": "f26f5fcf287b1430f941a687cc9f05b89dfa4de20643f676c9cba2b8f8968dad",
+  "source": "SIMULATED REPLAY",
+  "stages": [
+    {
+      "name": "minimum_coverage_bp",
+      "status": "OPTIMAL",
+      "value": 7047
+    },
+    {
+      "name": "priority_hundredths_units",
+      "status": "OPTIMAL",
+      "value": 2886687
+    },
+    {
+      "name": "unit_metres",
+      "status": "OPTIMAL",
+      "value": 2815924
+    },
+    {
+      "name": "rank_units",
+      "status": "OPTIMAL",
+      "value": 5892
+    }
+  ],
+  "status": "OPTIMAL",
+  "trips": [
+    {
+      "demand_id": "B03",
+      "distance_m": 6150,
+      "item": "blanket",
+      "origin_id": "O1",
+      "quantity": 46,
+      "reason": "Proposed under coverage, priority, unit-distance and ID objectives",
+      "shelter_id": "S03",
+      "volunteer_id": "V01"
+    },
+    {
+      "demand_id": "B01",
+      "distance_m": 3430,
+      "item": "blanket",
+      "origin_id": "O1",
+      "quantity": 44,
+      "reason": "Proposed under coverage, priority, unit-distance and ID objectives",
+      "shelter_id": "S01",
+      "volunteer_id": "V13"
+    },
+    {
+      "demand_id": "B06",
+      "distance_m": 8213,
+      "item": "blanket",
+      "origin_id": "O1",
+      "quantity": 44,
+      "reason": "Proposed under coverage, priority, unit-distance and ID objectives",
+      "shelter_id": "S06",
+      "volunteer_id": "V04"
+    },
+    {
+      "demand_id": "B02",
+      "distance_m": 12083,
+      "item": "blanket",
+      "origin_id": "O1",
+      "quantity": 11,
+      "reason": "Proposed under coverage, priority, unit-distance and ID objectives",
+      "shelter_id": "S02",
+      "volunteer_id": "V07"
+    },
+    {
+      "demand_id": "B10",
+      "distance_m": 6587,
+      "item": "blanket",
+      "origin_id": "O2",
+      "quantity": 45,
+      "reason": "Proposed under coverage, priority, unit-distance and ID objectives",
+      "shelter_id": "S10",
+      "volunteer_id": "V05"
+    },
+    {
+      "demand_id": "B10",
+      "distance_m": 6587,
+      "item": "blanket",
+      "origin_id": "O2",
+      "quantity": 22,
+      "reason": "Proposed under coverage, priority, unit-distance and ID objectives",
+      "shelter_id": "S10",
+      "volunteer_id": "V02"
+    },
+    {
+      "demand_id": "B07",
+      "distance_m": 2885,
+      "item": "blanket",
+      "origin_id": "O2",
+      "quantity": 45,
+      "reason": "Proposed under coverage, priority, unit-distance and ID objectives",
+      "shelter_id": "S07",
+      "volunteer_id": "V11"
+    },
+    {
+      "demand_id": "B07",
+      "distance_m": 2885,
+      "item": "blanket",
+      "origin_id": "O2",
+      "quantity": 15,
+      "reason": "Proposed under coverage, priority, unit-distance and ID objectives",
+      "shelter_id": "S07",
+      "volunteer_id": "V08"
+    },
+    {
+      "demand_id": "B02",
+      "distance_m": 6817,
+      "item": "blanket",
+      "origin_id": "O2",
+      "quantity": 28,
+      "reason": "Proposed under coverage, priority, unit-distance and ID objectives",
+      "shelter_id": "S02",
+      "volunteer_id": "V14"
+    },
+    {
+      "demand_id": "B09",
+      "distance_m": 5507,
+      "item": "blanket",
+      "origin_id": "O3",
+      "quantity": 43,
+      "reason": "Proposed under coverage, priority, unit-distance and ID objectives",
+      "shelter_id": "S09",
+      "volunteer_id": "V09"
+    },
+    {
+      "demand_id": "B04",
+      "distance_m": 4230,
+      "item": "blanket",
+      "origin_id": "O3",
+      "quantity": 36,
+      "reason": "Proposed under coverage, priority, unit-distance and ID objectives",
+      "shelter_id": "S04",
+      "volunteer_id": "V12"
+    },
+    {
+      "demand_id": "B05",
+      "distance_m": 14290,
+      "item": "blanket",
+      "origin_id": "O3",
+      "quantity": 36,
+      "reason": "Proposed under coverage, priority, unit-distance and ID objectives",
+      "shelter_id": "S05",
+      "volunteer_id": "V15"
+    },
+    {
+      "demand_id": "B08",
+      "distance_m": 5227,
+      "item": "blanket",
+      "origin_id": "O3",
+      "quantity": 19,
+      "reason": "Proposed under coverage, priority, unit-distance and ID objectives",
+      "shelter_id": "S08",
+      "volunteer_id": "V06"
+    },
+    {
+      "demand_id": "B06",
+      "distance_m": 13280,
+      "item": "blanket",
+      "origin_id": "O3",
+      "quantity": 6,
+      "reason": "Proposed under coverage, priority, unit-distance and ID objectives",
+      "shelter_id": "S06",
+      "volunteer_id": "V09"
+    }
+  ],
+  "unreachable": []
+}

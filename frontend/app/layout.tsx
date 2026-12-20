@@ -1,14 +1,16 @@
 import localFont from "next/font/local";
 import "./globals.css";
-const display = localFont({
-  src: "./fonts/space-grotesk.woff2",
-  weight: "300 700",
-  variable: "--display",
+import "./journeys.css";
+import "./motion.css";
+const manrope = localFont({
+  src: "./fonts/manrope.woff2",
+  weight: "200 800",
+  variable: "--manrope",
 });
-const inter = localFont({
-  src: "./fonts/inter.woff2",
-  weight: "100 900",
-  variable: "--ui",
+const space = localFont({
+  src: "./fonts/space-mono.woff2",
+  weight: "400",
+  variable: "--space-mono",
 });
 export const metadata = {
   title: "WinterShield · Delhi relief",
@@ -16,7 +18,7 @@ export const metadata = {
 };
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={display.variable + " " + inter.variable}>
+    <html lang="en" className={manrope.variable + " " + space.variable}>
       <body>{children}</body>
     </html>
   );
